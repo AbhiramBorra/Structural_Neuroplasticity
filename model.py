@@ -1,0 +1,66 @@
+"""784-800-800-10 fully connected SNN (snnTorch LIF neurons).
+
+Output layer is a non-spiking leaky integrator (snn.Leaky with no reset); the
+logits are the output membrane averaged over the T timesteps. Because that
+readout is linear in the hidden spikes, "primary logits + contribution of the
+dormant neurons" is exactly what the network computes when dormant neurons
+are switched on.
+"""
+import torch
+import torch.nn as nn
+import snntorch as snn
+from snntorch import surrogate
+
+
+class SNN(nn.Module):
+    def __init__(self, n_in=784, n_hidden=800, n_out=10, beta=0.9, T=25, n_h1=None, n_h2=None):
+        super().__init__()
+        self.T = T
+        n_h1, n_h2 = n_h1 or n_hidden, n_h2 or n_hidden   # layers may differ in width (new-expert control)
+        self.n_h1, self.n_h2 = n_h1, n_h2
+        self.fc1 = nn.Linear(n_in, n_h1)
+        self.fc2 = nn.Linear(n_h1, n_h2)
+        self.fc3 = nn.Linear(n_h2, n_out)
+        grad = surrogate.fast_sigmoid()
+        # Per-neuron thresholds (all 1.0) so revived neurons can be lowered individually.
+        self.lif1 = snn.Leaky(beta=beta, threshold=torch.ones(n_h1), spike_grad=grad)
+        self.lif2 = snn.Leaky(beta=beta, threshold=torch.ones(n_h2), spike_grad=grad)
+        self.lif_out = snn.Leaky(beta=beta, spike_grad=grad, reset_mechanism="none")
+        # keep masks: 1 for ACTIVE neurons, 0 for DORMANT. Only used when dormant_on=False.
+        self.register_buffer("keep1", torch.ones(n_h1))
+        self.register_buffer("keep2", torch.ones(n_h2))
+
+    def set_dormant(self, dormant1, dormant2):
+        self.keep1.copy_((~dormant1).float())
+        self.keep2.copy_((~dormant2).float())
+
+    def forward(self, x, dormant_on=True, return_spikes=False):
+        """x: (B, 784) static input, presented at every timestep.
+
+        dormant_on=False forces the output spikes of dormant neurons to zero
+        (primary-only / pruned network).
+        Returns logits, and optionally per-sample per-neuron spike counts
+        (B, H) for both hidden layers (summed over time, after masking).
+        """
+        cur1 = self.fc1(x)  # static input -> identical current each step
+        # Membrane state starts at zero for every forward call, i.e. for every sample.
+        mem1 = torch.zeros_like(cur1)
+        mem2 = torch.zeros(x.shape[0], self.n_h2, device=x.device)
+        mem3 = torch.zeros(x.shape[0], self.fc3.out_features, device=x.device)
+        out = torch.zeros_like(mem3)
+        c1 = torch.zeros_like(cur1) if return_spikes else None
+        c2 = torch.zeros_like(mem2) if return_spikes else None
+        for _ in range(self.T):
+            spk1, mem1 = self.lif1(cur1, mem1)
+            if not dormant_on:
+                spk1 = spk1 * self.keep1
+            spk2, mem2 = self.lif2(self.fc2(spk1), mem2)
+            if not dormant_on:
+                spk2 = spk2 * self.keep2
+            _, mem3 = self.lif_out(self.fc3(spk2), mem3)
+            out = out + mem3
+            if return_spikes:
+                c1 += spk1.detach()
+                c2 += spk2.detach()
+        logits = out / self.T
+        return (logits, c1, c2) if return_spikes else logits

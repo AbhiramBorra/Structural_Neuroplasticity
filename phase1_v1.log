@@ -1,0 +1,49 @@
+device: cuda (NVIDIA GeForce RTX 3060)
+[phase 1] seed 0
+    specialist   loss 0.563 -> 0.522  always-on test acc 87.28%
+    all_heldout  loss 0.303 -> 0.281  always-on test acc 87.62%
+    all_train    loss 0.282 -> 0.276  always-on test acc 87.21%
+    a_pruned_primary                   acc 87.10  hard 55.17  routed 0.0%  synops 3848535
+    b_all_heldout_always_on            acc 87.62  hard 58.11  routed 100.0%  synops 10763482
+    b_all_train_always_on              acc 87.21  hard 56.06  routed 100.0%  synops 10975639
+    c_specialist_always_on             acc 87.28  hard 56.22  routed 100.0%  synops 10763589
+    ours_routed_selected_tau           acc 87.26  hard 56.06  routed 9.7%  synops 5034460
+    ours_routed_tau_train              acc 87.29  hard 56.22  routed 18.0%  synops 6033026
+    d_random_routing_selected_frac     acc 87.12  hard 55.26  routed 9.7%  synops 4885402
+    d_random_routing_tau_train_frac    acc 87.15  hard 55.45  routed 18.0%  synops 5795868
+    e_oracle_selected_tau              acc 92.11  hard 83.00  routed 9.7%  synops nan
+    e_oracle_tau_train                 acc 95.17  hard 100.00  routed 18.0%  synops nan
+    original_unpruned                  acc 87.20  hard nan  routed nan%  synops nan
+[phase 1] seed 1
+    specialist   loss 0.558 -> 0.517  always-on test acc 87.19%
+    all_heldout  loss 0.345 -> 0.335  always-on test acc 87.09%
+    all_train    loss 0.293 -> 0.276  always-on test acc 87.05%
+    a_pruned_primary                   acc 85.54  hard 52.88  routed 0.0%  synops 3951623
+    b_all_heldout_always_on            acc 87.09  hard 61.85  routed 100.0%  synops 11103969
+    b_all_train_always_on              acc 87.05  hard 59.88  routed 100.0%  synops 11078153
+    c_specialist_always_on             acc 87.19  hard 63.71  routed 100.0%  synops 10830608
+    ours_routed_selected_tau           acc 87.48  hard 63.71  routed 19.8%  synops 6364171
+    ours_routed_tau_train              acc 87.46  hard 63.71  routed 17.7%  synops 6111464
+    d_random_routing_selected_frac     acc 85.86  hard 54.97  routed 19.8%  synops 6104962
+    d_random_routing_tau_train_frac    acc 85.87  hard 54.97  routed 17.7%  synops 5876204
+    e_oracle_selected_tau              acc 94.63  hard 100.00  routed 19.8%  synops nan
+    e_oracle_tau_train                 acc 93.89  hard 100.00  routed 17.7%  synops nan
+    original_unpruned                  acc 85.55  hard nan  routed nan%  synops nan
+[phase 1] seed 2
+    specialist   loss 0.583 -> 0.532  always-on test acc 87.50%
+    all_heldout  loss 0.353 -> 0.306  always-on test acc 87.63%
+    all_train    loss 0.269 -> 0.276  always-on test acc 87.77%
+    a_pruned_primary                   acc 87.00  hard 54.63  routed 0.0%  synops 4062970
+    b_all_heldout_always_on            acc 87.63  hard 57.87  routed 100.0%  synops 10838074
+    b_all_train_always_on              acc 87.77  hard 59.04  routed 100.0%  synops 11062362
+    c_specialist_always_on             acc 87.50  hard 57.29  routed 100.0%  synops 10929942
+    ours_routed_selected_tau           acc 87.00  hard 54.63  routed 0.0%  synops 4062970
+    ours_routed_tau_train              acc 87.50  hard 57.29  routed 18.8%  synops 6363122
+    d_random_routing_selected_frac     acc 87.00  hard 54.63  routed 0.0%  synops 4062970
+    d_random_routing_tau_train_frac    acc 87.09  hard 55.09  routed 18.8%  synops 6128656
+    e_oracle_selected_tau              acc 87.00  hard 54.63  routed 0.0%  synops nan
+    e_oracle_tau_train                 acc 95.53  hard 100.00  routed 18.8%  synops nan
+    original_unpruned                  acc 87.08  hard nan  routed nan%  synops nan
+C:\Users\Abhi\Programming\snn-reallocation\.venv\Lib\site-packages\numpy\_core\_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+[phase 1] done in 8.3 min

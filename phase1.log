@@ -1,0 +1,28 @@
+device: cuda (NVIDIA GeForce RTX 3060)
+[phase 1] seed 0  (dormant = rate < 0.01)
+    dormant_reinit_hard      loss 0.573->0.517 | primary 87.10 | always-on 87.27 | gated 87.29 (routed 10%, alpha 1.0, fixed 142, broke 123) | random-route 87.10
+    dormant_reinit_uniform   loss 0.315->0.323 | primary 87.10 | always-on 87.17 | gated 87.36 (routed 10%, alpha 0.75, fixed 146, broke 120) | random-route 87.12
+    dormant_reinit_alltrain  loss 0.256->0.253 | primary 87.10 | always-on 87.47 | gated 87.51 (routed 10%, alpha 0.5, fixed 146, broke 105) | random-route 87.14
+    dormant_untouched_hard   loss 0.570->0.486 | primary 87.10 | always-on 87.68 | gated 87.55 (routed 10%, alpha 0.5, fixed 123, broke 78) | random-route 87.15
+    dormant_threshold_hard   loss 0.570->0.554 | primary 87.10 | always-on 87.33 | gated 87.50 (routed 10%, alpha 0.75, fixed 151, broke 111) | random-route 87.13
+    random_reinit_hard       loss 0.805->0.436 | primary 50.80 | always-on 85.95 | gated 85.95 (routed 100%, alpha 1.0, fixed 3905, broke 390) | random-route 85.95
+    newexpert_reinit_hard    loss 0.569->0.543 | primary 87.20 | always-on 87.26 | gated 87.61 (routed 31%, alpha 0.75, fixed 216, broke 175) | random-route 87.30
+[phase 1] seed 1  (dormant = rate < 0.01)
+    dormant_reinit_hard      loss 0.560->0.486 | primary 85.54 | always-on 87.68 | gated 87.84 (routed 31%, alpha 1.5, fixed 473, broke 243) | random-route 86.23
+    dormant_reinit_uniform   loss 0.324->0.294 | primary 85.54 | always-on 87.39 | gated 87.75 (routed 31%, alpha 0.75, fixed 461, broke 240) | random-route 86.21
+    dormant_reinit_alltrain  loss 0.307->0.265 | primary 85.54 | always-on 86.95 | gated 86.57 (routed 41%, alpha 1.5, fixed 420, broke 317) | random-route 85.95
+    dormant_untouched_hard   loss 0.565->0.463 | primary 85.54 | always-on 87.14 | gated 87.22 (routed 31%, alpha 0.75, fixed 355, broke 187) | random-route 86.08
+    dormant_threshold_hard   loss 0.570->0.529 | primary 85.54 | always-on 87.34 | gated 87.33 (routed 31%, alpha 1.0, fixed 416, broke 237) | random-route 86.07
+    random_reinit_hard       loss 0.692->0.333 | primary 60.92 | always-on 83.70 | gated 84.15 (routed 100%, alpha 0.5, fixed 2538, broke 215) | random-route 84.15
+    newexpert_reinit_hard    loss 0.550->0.475 | primary 85.55 | always-on 87.87 | gated 87.84 (routed 31%, alpha 1.0, fixed 444, broke 215) | random-route 86.26
+[phase 1] seed 2  (dormant = rate < 0.01)
+    dormant_reinit_hard      loss 0.592->0.511 | primary 87.00 | always-on 87.29 | gated 87.48 (routed 30%, alpha 0.75, fixed 184, broke 136) | random-route 87.17
+    dormant_reinit_uniform   loss 0.319->0.356 | primary 87.00 | always-on 87.47 | gated 87.47 (routed 20%, alpha 0.75, fixed 184, broke 137) | random-route 87.08
+    dormant_reinit_alltrain  loss 0.299->0.274 | primary 87.00 | always-on 87.22 | gated 87.25 (routed 20%, alpha 0.5, fixed 87, broke 62) | random-route 87.03
+    dormant_untouched_hard   loss 0.607->0.471 | primary 87.00 | always-on 87.58 | gated 87.66 (routed 30%, alpha 1.0, fixed 261, broke 195) | random-route 87.19
+    dormant_threshold_hard   loss 0.607->0.568 | primary 87.00 | always-on 86.74 | gated 87.28 (routed 30%, alpha 0.5, fixed 154, broke 126) | random-route 87.10
+    random_reinit_hard       loss 0.734->0.373 | primary 55.10 | always-on 85.00 | gated 85.05 (routed 100%, alpha 0.75, fixed 3243, broke 248) | random-route 85.05
+    newexpert_reinit_hard    loss 0.581->0.518 | primary 87.08 | always-on 87.78 | gated 87.74 (routed 20%, alpha 0.75, fixed 146, broke 80) | random-route 87.19
+C:\Users\Abhi\Programming\snn-reallocation\.venv\Lib\site-packages\numpy\_core\_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+[phase 1] done in 11.5 min

@@ -1,0 +1,14 @@
+device: cuda (NVIDIA GeForce RTX 3060)
+[phase 2] seed 0
+    A_train50k_hard      best epoch 14 | val 89.60 | test primary 87.10 always-on 88.13 gated 88.15 (routed 30%, alpha 1.0, fixed 305, broke 200) | 111s
+    B_train50k_uniform   best epoch 24 | val 89.53 | test primary 87.10 always-on 88.11 gated 88.11 (routed 74%, alpha 1.0, fixed 307, broke 206) | 112s
+    C_pool7k_hard        best epoch 25 | val 89.23 | test primary 87.10 always-on 85.66 gated 87.72 (routed 20%, alpha 0.25, fixed 267, broke 205) | 111s
+[phase 2] seed 1
+    A_train50k_hard      best epoch 29 | val 89.30 | test primary 85.54 always-on 88.13 gated 88.13 (routed 74%, alpha 1.0, fixed 612, broke 353) | 114s
+    B_train50k_uniform   best epoch 16 | val 89.07 | test primary 85.54 always-on 87.68 gated 87.66 (routed 31%, alpha 1.0, fixed 480, broke 268) | 110s
+    C_pool7k_hard        best epoch  2 | val 88.33 | test primary 85.54 always-on 86.54 gated 86.55 (routed 41%, alpha 1.0, fixed 475, broke 374) | 111s
+[phase 2] seed 2
+    A_train50k_hard      best epoch 16 | val 89.40 | test primary 87.00 always-on 88.67 gated 88.67 (routed 75%, alpha 1.0, fixed 380, broke 213) | 117s
+    B_train50k_uniform   best epoch 27 | val 89.03 | test primary 87.00 always-on 88.31 gated 88.42 (routed 30%, alpha 0.75, fixed 298, broke 156) | 114s
+    C_pool7k_hard        best epoch  4 | val 88.97 | test primary 87.00 always-on 87.21 gated 87.97 (routed 30%, alpha 0.5, fixed 277, broke 180) | 115s
+[phase 2] done in 17.1 min
