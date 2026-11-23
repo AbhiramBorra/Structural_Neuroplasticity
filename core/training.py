@@ -1,19 +1,10 @@
-"""Data loading and training loops (primary network, residual specialist)."""
+"""Shared training utilities: device selection, accuracy, batch samplers, the residual
+(specialist) training loop, and the firing check after revival. Modality-agnostic: X can be a
+tensor or a core.data.Split."""
 import math
 import torch
 import torch.nn.functional as F
-from torchvision import datasets
-
-from profiling import run_network
-
-SPLIT_SEED = 1234  # the 50k/10k split is the same for every model seed
-N_VAL = 3000       # held-out samples reserved for validation (never trained on)
-
-
-def split_heldout(data):
-    """Held-out 10k -> 7k specialist-training pool + 3k validation set."""
-    Xho, yho = data["Xho"], data["yho"]
-    return Xho[:-N_VAL], yho[:-N_VAL], Xho[-N_VAL:], yho[-N_VAL:]
+from core.profiling import run_network
 
 
 def get_device():
@@ -24,48 +15,10 @@ def get_device():
     return torch.device("cpu")
 
 
-def load_data(device, root="data"):
-    """Fashion-MNIST as flat [0,1] tensors on the device: 50k train / 10k held-out / 10k test."""
-    tr = datasets.FashionMNIST(root, train=True, download=True)
-    te = datasets.FashionMNIST(root, train=False, download=True)
-    X = tr.data.float().div(255).flatten(1)
-    y = tr.targets.clone()
-    perm = torch.randperm(len(X), generator=torch.Generator().manual_seed(SPLIT_SEED))
-    tr_idx, ho_idx = perm[:50000], perm[50000:]
-    d = {
-        "Xtr": X[tr_idx], "ytr": y[tr_idx],
-        "Xho": X[ho_idx], "yho": y[ho_idx],
-        "Xte": te.data.float().div(255).flatten(1), "yte": te.targets.clone(),
-    }
-    return {k: v.to(device) for k, v in d.items()}
-
-
 @torch.no_grad()
 def accuracy(model, X, y, dormant_on=True):
     logits, *_ = run_network(model, X, dormant_on=dormant_on)
     return (logits.argmax(1) == y).float().mean().item()
-
-
-def train_primary(model, data, epochs=10, bs=128, lr=1e-3, seed=0, log=print):
-    opt = torch.optim.Adam(model.parameters(), lr=lr)
-    g = torch.Generator().manual_seed(seed)
-    X, y = data["Xtr"], data["ytr"]
-    history = []
-    for ep in range(epochs):
-        model.train()
-        perm = torch.randperm(len(X), generator=g).to(X.device)
-        tot = 0.0
-        for i in range(0, len(X), bs):
-            idx = perm[i:i + bs]
-            loss = F.cross_entropy(model(X[idx]), y[idx])
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
-            tot += loss.item() * len(idx)
-        ho = accuracy(model, data["Xho"], data["yho"])
-        history.append({"epoch": ep + 1, "train_loss": tot / len(X), "heldout_acc": ho})
-        log(f"    epoch {ep + 1:2d}  loss {tot / len(X):.4f}  held-out acc {100 * ho:.2f}%")
-    return history
 
 
 # ---- batch samplers for the residual phase ---------------------------------------------

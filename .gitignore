@@ -2,4 +2,7 @@
 data/
 __pycache__/
 *.pyc
-artifacts/results_backup_*.json
+**/artifacts/results_backup_*.json
+results_smoke/
+.pytest_cache/
+*.tmp

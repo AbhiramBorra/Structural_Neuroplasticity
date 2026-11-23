@@ -1,0 +1,13 @@
+{
+  "experiment": "agnews_minilm_v1",
+  "modality": "text",
+  "notes": "AG News, 4 classes. Each article is one frozen all-MiniLM-L6-v2 sentence embedding (384-d), standardized with training-split statistics and presented as a static input at every timestep (like a Fashion-MNIST image). See TEXT_HANDOFF.md.",
+  "seeds": [0, 1, 2, 3, 4],
+  "dataset": {"name": "ag_news", "root": "data", "timesteps": 25,
+              "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+              "val_size": 10000, "split_seed": 1234, "normalize": "standardize", "max_train": null},
+  "model": {"hidden": [800, 800], "beta": 0.9},
+  "primary": {"epochs": 10, "batch_size": 128, "lr": 0.001, "lr_schedule": "cosine"},
+  "specialist": {"configs": ["recycled_hard", "recycled_uniform", "new_hard", "new_uniform"],
+                 "hard_frac": 0.2, "batch_size": 256, "epochs": 30, "lr": 0.001}
+}

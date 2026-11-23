@@ -7,7 +7,7 @@ random-neuron control, and freshly appended neurons in the new-expert control.
 import torch
 import torch.nn as nn
 
-from model import SNN
+from core.model import SNN
 
 
 def below(rate, thr):
@@ -78,7 +78,8 @@ def widen(base, n_new1, n_new2):
     the untouched trained network. Returns the wide model and the flags of the new neurons.
     New weights start at zero; revive(..., 'reinit') initialises them."""
     H1, H2 = base.n_h1, base.n_h2
-    wide = SNN(T=base.T, n_h1=H1 + n_new1, n_h2=H2 + n_new2).to(base.fc1.weight.device)
+    wide = SNN(n_in=base.n_in, n_out=base.n_out, beta=base.beta, T=base.T,
+               n_h1=H1 + n_new1, n_h2=H2 + n_new2).to(base.fc1.weight.device)
     for p in wide.parameters():
         p.zero_()
     wide.fc1.weight[:H1] = base.fc1.weight; wide.fc1.bias[:H1] = base.fc1.bias

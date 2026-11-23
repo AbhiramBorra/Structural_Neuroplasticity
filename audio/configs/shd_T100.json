@@ -1,0 +1,13 @@
+{
+  "experiment": "shd_T100_v1",
+  "modality": "audio",
+  "notes": "Spiking Heidelberg Digits, 20 classes, 700 input channels. Spike times in [0, 1.4) s binned into 100 binary frames (14 ms) and fed one frame per timestep. Validation = class-stratified 15% of the official training file. See AUDIO_HANDOFF.md.",
+  "seeds": [0, 1, 2, 3, 4],
+  "dataset": {"name": "shd", "root": "data", "timesteps": 100, "t_max": 1.4, "binary": true,
+              "val_mode": "random", "val_frac": 0.15, "split_seed": 1234},
+  "model": {"hidden": [800, 800], "beta": 0.9},
+  "primary": {"epochs": 40, "batch_size": 128, "lr": 0.001, "lr_schedule": "cosine"},
+  "specialist": {"configs": ["recycled_hard", "recycled_uniform", "new_hard", "new_uniform"],
+                 "hard_frac": 0.2, "batch_size": 256, "epochs": 30, "lr": 0.001},
+  "eval": {"batch_size": 500}
+}

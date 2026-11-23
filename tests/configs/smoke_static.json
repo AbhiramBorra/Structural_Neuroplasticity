@@ -1,0 +1,18 @@
+{
+  "experiment": "smoke_static",
+  "modality": "synthetic",
+  "notes": "Tiny synthetic static run used by tests/test_framework.py. Thresholds are loosened so every phase runs; the numbers mean nothing.",
+  "seeds": [0, 1],
+  "enforce_stop_conditions": false,
+  "output_root": "results_smoke",
+  "dataset": {"name": "synthetic", "input_type": "static", "n_features": 20, "n_classes": 4, "timesteps": 8,
+              "n_train": 600, "n_val": 200, "n_test": 200, "seed": 0},
+  "model": {"hidden": [48, 48], "beta": 0.9},
+  "primary": {"epochs": 3, "batch_size": 64, "lr": 0.003, "lr_schedule": "cosine"},
+  "dormancy": {"rate_threshold": 0.05, "count_thresholds": [0, 0.01, 0.05], "ablation_thresholds": [0, 0.01, 0.05, 0.1],
+               "safe_candidates": [0, 0.01, 0.05, 0.1], "max_val_drop_pts": 100},
+  "kill_test": {"min_dormant_frac": 0.0, "min_oracle_gain_pts": 0.0},
+  "stop": {"min_seeds_with_safe_set": 1},
+  "specialist": {"epochs": 2, "batch_size": 64, "curve_subset": 200, "probe_subset": 200, "random_routing_draws": 3},
+  "eval": {"batch_size": 256}
+}

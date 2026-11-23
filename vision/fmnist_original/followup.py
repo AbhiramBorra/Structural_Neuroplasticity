@@ -20,11 +20,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-import masks as M
-import phase1 as P1
-import profiling as P
-import train as TR
-from model import SNN
+from core import masks as M
+from vision.fmnist_original import phase1 as P1
+from core import profiling as P
+from vision.fmnist_original import fmnist_data as TR
+from core.model import SNN
 
 T = 25
 HARD_FRAC_TRAIN = 0.20

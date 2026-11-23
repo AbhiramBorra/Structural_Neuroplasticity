@@ -1,0 +1,11 @@
+{
+  "experiment": "fmnist_v2",
+  "modality": "image",
+  "notes": "Fashion-MNIST under the shared v2 protocol (5 seeds, cosine decay, hard examples mined from the 50k training split, recycled vs new neurons x hard vs uniform). Same split as the original experiment; the 7k specialist pool is loaded but unused. This is a new experiment: it does not reproduce or replace the original results in results.json.",
+  "seeds": [0, 1, 2, 3, 4],
+  "dataset": {"name": "fashion_mnist", "root": "data", "timesteps": 25},
+  "model": {"hidden": [800, 800], "beta": 0.9},
+  "primary": {"epochs": 10, "batch_size": 128, "lr": 0.001, "lr_schedule": "cosine"},
+  "specialist": {"configs": ["recycled_hard", "recycled_uniform", "new_hard", "new_uniform"],
+                 "hard_frac": 0.2, "batch_size": 256, "epochs": 30, "lr": 0.001}
+}

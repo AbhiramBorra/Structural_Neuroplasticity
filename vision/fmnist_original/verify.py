@@ -5,10 +5,10 @@ validation split only; test numbers are reported but never used for a decision.
 """
 import torch
 
-import masks as M
-import profiling as P
-import train as TR
-from model import SNN
+from core import masks as M
+from core import profiling as P
+from vision.fmnist_original import fmnist_data as TR
+from core.model import SNN
 
 COUNT_THRS = (0, 0.001, 0.01, 0.05)
 ABLATION_THRS = (0, 0.001, 0.003, 0.01, 0.02, 0.05)

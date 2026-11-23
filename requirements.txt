@@ -1,5 +1,13 @@
+# core (tested with torch 2.6.0+cu124, snntorch 1.0.0, Python 3.12)
 torch
 torchvision
 snntorch
 numpy
 matplotlib
+# text adapter (AG News + frozen sentence embeddings)
+datasets
+sentence-transformers
+# audio adapter (Spiking Heidelberg Digits)
+h5py
+# tests
+pytest
