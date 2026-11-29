@@ -127,3 +127,78 @@ These are proxies. They are not energy measurements.
 
 Every summary holds `n, mean, std, sem, ci95, per_seed`. The comparison IDs, their
 questions and the outcome rule are defined in `PROTOCOL.md` and `core/schema.py` (`COMPARISONS`).
+
+---
+
+# Supernetwork results (`snn-supernet-results/1.0`)
+
+Written by configs with `"experiment_type": "supernet"` to
+`<modality folder>/results/<experiment>/results.json`. Next to the results file:
+
+- `checkpoints/supernet_seed<S>.pt`: the supernetwork;
+- `checkpoints/independent_seed<S>_<w1>x<w2>.pt`: the independently trained subnets;
+- `exports/seed<S>_<w1>x<w2>.pt` and `.json`: the selected subnet as a standalone
+  `core.model.SNN`, with its verification record.
+
+`core.supernet_protocol.validate(results)` lists missing fields. The provenance block
+(`experiment`) is the same as for the dormancy schema, plus `experiment.type = "supernet"` and,
+if the config names one, `experiment.preregistration` = `{path, sha256, modified_utc,
+recorded_utc}` (recorded when the run is created, before training).
+
+**Machine load.** `train.system_load`, `search.system_load` and `benchmark.system_load` (and
+`timing.system_load`) hold `seconds, sample_interval_s, cpu_percent{n, mean, median, p90, max},
+gpu_util_percent{...}, busiest_processes_at_start[{name, cpu_percent}], logical_cpus`.
+
+## `per_seed[S].train`
+
+| Field | Content |
+|---|---|
+| `history[]` | Per epoch: `train_loss_avg_over_subnets`, `lr_end`, `elapsed_s`, and `val["<w1>x<w2>"]` = `{acc, ce}` for the largest and smallest subnets |
+| `optimizer_steps`, `subnets_per_step` | Steps taken; 2 + `n_random` |
+| `subnet_forward_passes`, `subnet_backward_passes`, `passes_per_subnet` | Exact counts, in total and per subnet |
+| `train_seconds`, `params_total` | Wall-clock; supernetwork parameters |
+
+## `per_seed[S].search` (validation split only)
+
+| Field | Content |
+|---|---|
+| `split` | Always `"val"` |
+| `candidates[]` | Per subnet: `widths, acc, ce, active_neurons, active_params, synops_per_sample, spikes_per_sample, mean_rate.layer1/2, low_rate_frac.layer1/2 (below 0.01), latency_ms_batch1, throughput_ms_per_sample, eval_seconds` |
+| `search_seconds` | Total search time |
+| `selection` | `cost_metric, target, acc_threshold, budget, largest_widths, largest_acc, n_candidates, n_feasible, selected_widths (null if none), reason` |
+| `pareto_widths` | Candidates not dominated in (accuracy, cost) |
+| `export` | Architecture of the exported subnet, plus `verification`: `logits_equal, spikes_equal, max_abs_logit_diff, n_samples` |
+
+## `per_seed[S].benchmark`
+
+| Field | Content |
+|---|---|
+| `inherited["<w1>x<w2>"]` | `widths`, plus `val` and `test` profiles (same fields as a search candidate, without the latency fields) |
+| `independent["<w1>x<w2>"]` | `widths`, `training` (`history`, `train_seconds`), `val`, `test` |
+| `reference[name]` | `path, note, widths, val, test`: e.g. the original full-width Fashion-MNIST SNN |
+| `ranking` | `n, spearman, kendall_tau_b, concordant, discordant, architectures`: inherited vs independent **validation** accuracy |
+| `cost` | `supernet_train_seconds, search_seconds, supernet_total_seconds, independent_train_seconds{}, independent_mean_seconds, supernet_total_in_independent_trainings, estimated_independent_full_grid_seconds, estimate_method, n_candidates` |
+| `largest_gap_pts_val` | Independent minus inherited validation accuracy (points) for the largest subnet |
+| `ranking_subsets[name]` | Optional: same fields as `ranking`, over a named subset of architectures (descriptive only) |
+| `inference["<w1>x<w2>"]` | Optional: per device (`cuda`, `cpu`): `latency_ms_batch1` (median), `latency_ms_batch1_p10`, `latency_ms_batch1_p90`, `throughput_ms_per_sample`, `n_single`, `throughput_batch` (`threads` for CPU) |
+
+## `timing` (optional phase, top level)
+
+| Field | Content |
+|---|---|
+| `standalone_step["<w1>x<w2>"]`, `sandwich_step` | `median_s, min_s, max_s, bursts[]`: seconds per optimizer step, from `repeats` bursts of `train_steps_per_burst` steps |
+| `eval_val_split["<w1>x<w2>"]` | Seconds to evaluate the validation split once (same fields) |
+| `inference["<w1>x<w2>"]` | As in `benchmark.inference` |
+| `derived` | `optimizer_steps_per_training, supernet_training_seconds_est, search_seconds_est_accuracy_only, supernet_plus_search_seconds_est, independent_training_seconds_est{}, independent_mean_training_seconds_est, independent_full_grid_seconds_est, independent_full_grid_n, sandwich_step_over_standalone_step, method` (estimates, not measurements) |
+| `seed, train_steps_per_burst, repeats, batch_size, device, system_load` | Settings and machine load |
+
+## `aggregate`
+
+| Field | Content |
+|---|---|
+| `train` | `train_seconds`, `subnet_forward_passes` |
+| `search` | `selected_widths_per_seed`, `search_seconds`, `candidates_val_acc["<w1>x<w2>"]` |
+| `benchmark` | `inherited / independent / reference[...][val \| test][acc \| ce \| synops_per_sample \| active_params]`; `independent_minus_inherited_pts["<w> / <split>: independent - inherited"]` (paired across seeds); `ranking.spearman`; `ranking.kendall_tau_b`; `cost[...]` |
+
+Every summary has the same `n, mean, std, sem, ci95, per_seed` structure as the dormancy
+schema.

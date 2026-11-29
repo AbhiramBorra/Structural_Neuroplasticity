@@ -4,6 +4,7 @@ torchvision
 snntorch
 numpy
 matplotlib
+psutil          # optional: machine-load records next to timings
 # text adapter (AG News + frozen sentence embeddings)
 datasets
 sentence-transformers

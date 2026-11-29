@@ -1,5 +1,9 @@
 # Text handoff: AG News with frozen sentence embeddings
 
+Two experiments, run in this order. **Part 1** is the dormancy and reallocation study
+(below). **Part 2** is the weight-sharing supernetwork and architecture search (end of
+this file).
+
 You are running the dormant-neuron reallocation study on **text**, using the shared
 framework and protocol. The audio teammate runs the same protocol on Spiking Heidelberg
 Digits (`audio/AUDIO_HANDOFF.md`). Read `PROTOCOL.md` (repository root) first: it fixes the procedure, the decision
@@ -174,3 +178,117 @@ train and val only:
 - [ ] Phase 1 for all 5 seeds; `status.phases_completed == ["0","0b","1"]`
 - [ ] `python -c "import json; from core import schema; print(schema.validate(json.load(open('text/results/agnews_minilm_v1/results.json'))))"` prints `[]`
 - [ ] Write-up states outcomes for C1–C6 and lists deviations
+
+---
+
+# Part 2: weight-sharing supernetwork and architecture search
+
+This is the second experiment for your modality. It asks how much hidden width the task
+actually needs. The procedure, selection rule and interpretation rules are in the
+"Supernetwork protocol" section of `PROTOCOL.md`; the result fields are in
+`RESULTS_SCHEMA.md`. The Fashion-MNIST run of exactly this protocol, and what it found, is in
+`vision/SUPERNET_REPORT.md`. Read it first: it shows what a finished run looks like.
+
+**What Fashion-MNIST found.**
+
+- All 36 subnets came within 0.8 validation points of each other.
+- Every seed selected the smallest candidate (128×128), at the edge of the grid.
+- Inherited-weight rankings did not meet the pre-registered agreement bar (Kendall τ ≥ 0.5),
+  so no search-efficiency claim was made.
+
+**What changed since then (read before you start).**
+
+- Your config now has **modality-specific** widths, accuracy tolerance and time resolution
+  (table below), chosen so that the grid reaches small widths and the tolerance is larger than
+  the validation noise for your split size.
+- Fill in your preregistration file (`text/supernet_PREREGISTRATION.md`) **before** `--phase train`. The run records
+  its SHA-256, so the rules are provably fixed before any result is seen.
+- New optional phase `--phase timing` (included in `--phase all`) measures step times as
+  the median of short repeated bursts, with machine load recorded. Close heavy background apps
+  (games, launchers, music streaming) before timing runs.
+- Fashion-MNIST v2 (`vision/SUPERNET_V2_REPORT.md`, a smaller grid down to 32 and a wider
+  ranking audit) is a separate experiment. **You do not need to wait for it.** The pipeline
+  you run is the same one, tested end to end on your data in `tests/test_adapters.py`.
+
+## Your configuration
+
+| | |
+|---|---|
+| Config | `text/configs/agnews_supernet.json` (experiment `agnews_supernet_v1`) |
+| Preregistration | `text/supernet_PREREGISTRATION.md` (fill in before training) |
+| Network | 384-[≤800]-[≤800]-4 LIF supernetwork. Static input repeated for **T = 25** timesteps (as in Part 1). Candidate widths **{32, 64, 128, 256, 512, 800}** per layer: 36 subnets. |
+| Training | Sandwich rule (largest + smallest + 2 random subnets per step), Adam 1e-3 with cosine decay, batch 128, 10 epochs |
+| Search | All 36 subnets with inherited weights on **validation** (10k samples). Selected = the lowest synaptic-op subnet within **1.0 point** of the largest subnet's validation accuracy (one standard error ≈ 0.27 points). |
+| Benchmark | Inherited and independently trained 32², 128², 512², 800², 32×800, 800×32 and the selected widths; ranking quality; inference latency (GPU and CPU); compute cost. Test accuracy is reported only here. |
+| Seeds | 0, 1, 2 |
+
+## Running
+
+Run it all at once:
+
+```bash
+.venv/Scripts/python run.py --config text/configs/agnews_supernet.json --phase all
+```
+
+Or step by step:
+
+```bash
+.venv/Scripts/python run.py --config text/configs/agnews_supernet.json --phase train
+```
+
+```bash
+.venv/Scripts/python run.py --config text/configs/agnews_supernet.json --phase search
+```
+
+```bash
+.venv/Scripts/python run.py --config text/configs/agnews_supernet.json --phase benchmark
+```
+
+Results go to `text/results/agnews_supernet_v1/`: `results.json`, `plots/supernet_acc_vs_synops.png`, the selected
+subnet in `exports/`, and checkpoints in `checkpoints/`.
+
+**Expected runtime (RTX 3060).** These are estimates, scaled from the measured
+Fashion-MNIST ratio (a sandwich step costs about 4 standalone steps) and from your
+modality's measured epoch time:
+
+| Step | Per seed | 3 seeds |
+|---|---|---|
+| Supernetwork training | about 25 min (10 epochs × about 150 s) | about 1.3 h |
+| Search (36 candidates on validation) | about 2 min | |
+| Benchmark (6–7 independent trainings) | about 40 min (6 × 10 epochs × 38 s) | about 2 h |
+
+## Rules specific to this experiment
+
+- **Do not change the target, budget or candidate widths once training has started** (they are fixed in your preregistration file), and never after looking at test numbers.
+  If you want a different target (for example an absolute accuracy, or a synaptic-op
+  budget), set it in the config before the search phase. Everything is recorded in the
+  results file.
+- **Selection uses validation only.** The search code refuses the test split. Test accuracy
+  appears only in the benchmark, for architectures that were already chosen.
+- **Search efficiency claims need both conditions** in `PROTOCOL.md`: lower cost than the
+  independent trainings it replaces, *and* inherited-weight rankings that agree with
+  independent training (Kendall τ ≥ 0.5 on every seed). Report τ per seed; with 5
+  architectures per seed it is a coarse check.
+- **Report the weight-sharing penalty** (independent minus inherited accuracy, same widths,
+  paired by seed), especially for the small subnets.
+- The `dormancy_protocol_primary` reference is evaluated only if Part 1's checkpoints exist
+  at the path in the config. Otherwise it is skipped.
+
+## Modality-specific notes
+
+- **Layer 1 may never be the bottleneck.** In the Part 1 pilot every layer-1 neuron was
+  active and the dormant neurons were all in layer 2. Look at whether the search prefers
+  narrow layer 2 with wide layer 1, and compare this with your dormancy findings.
+- **Narrow accuracy range:** with about 92% primary accuracy, the "within 1 point" target may
+  admit very small subnets. Read the selection together with the Pareto front, not alone.
+
+## What to send back (Part 2)
+
+1. `text/results/agnews_supernet_v1/`: `results.json`, `plots/`, `exports/`. Checkpoints are optional.
+2. In the write-up:
+   - selected widths per seed, with accuracy and cost relative to the largest subnet;
+   - the weight-sharing penalty;
+   - Kendall τ and Spearman ρ per seed;
+   - supernetwork + search cost against independent training;
+   - any warnings.
+   Compare with `vision/SUPERNET_REPORT.md`.

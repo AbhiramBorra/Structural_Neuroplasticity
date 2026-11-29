@@ -136,3 +136,25 @@ def test_tiny_runs_all_modalities_aggregate(tmp_path):
     assert [w["input_type"] for w in rows] == ["static", "static", "temporal"]
     open(os.path.join(tmp_path, "cross_modal.md"), "w", encoding="utf-8").write(table)
     print(table)
+
+
+# ---- tiny supernetwork runs on the text and audio configs (modality independence) ------------------------
+
+@pytest.mark.skipif(not (HAS_AGNEWS and HAS_SHD), reason="needs AG News embeddings and SHD")
+@pytest.mark.parametrize("config,sub", [("text/configs/agnews_supernet.json", {"train": 2000, "val": 600, "test": 600}),
+                                        ("audio/configs/shd_supernet.json", {"train": 800, "val": 300, "test": 300})])
+def test_tiny_supernet_runs(tmp_path, config, sub):
+    from core import supernet_protocol as SP
+    cfg = json.load(open(os.path.join(ROOT, config)))
+    cfg.update({"experiment": cfg["experiment"] + "_tiny", "output_root": str(tmp_path), "seeds": [0]})
+    cfg["dataset"]["subsample"] = sub
+    cfg["supernet"].update({"epochs": 1, "widths1": [128, 800], "widths2": [128, 800]})
+    cfg["benchmark"] = {"inherited": [[128, 128], "selected"], "independent": [[128, 128], [800, 800]],
+                        "reference_checkpoints": {}}
+    cfg["timing"] = None                                   # the timing phase is covered in test_supernet.py
+    r = SP.main(None, "all", device=DEV, cfg_override=cfg, log=lambda *a: None)
+    assert SP.validate(r) == [] and r["status"]["phases_completed"] == ["train", "search", "benchmark"]
+    ps = r["per_seed"]["0"]
+    assert len(ps["search"]["candidates"]) == 4
+    if ps["search"]["selection"]["selected_widths"]:
+        assert ps["search"]["export"]["verification"]["logits_equal"]

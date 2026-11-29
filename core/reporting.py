@@ -79,3 +79,48 @@ def plot_experiment(r, out):
         ax.set_title(f"{name}: specialist learning curves (checkpoint-selection criterion)")
         ax.legend(fontsize=8.5)
         fig.tight_layout(); fig.savefig(os.path.join(out, "plots", "learning_curves.png"), dpi=130); plt.close(fig)
+
+
+def plot_supernet(r, out):
+    """Validation accuracy vs. synaptic operations of every inherited-weight candidate (mean over
+    seeds), the independently trained subnets, references, and each seed's selection."""
+    seeds = sorted(r["per_seed"], key=int)
+    se = [r["per_seed"][s]["search"] for s in seeds if "search" in r["per_seed"][s]]
+    if not se:
+        return
+    os.makedirs(os.path.join(out, "plots"), exist_ok=True)
+    plt = _plt()
+    keys = [f"{c['widths'][0]}x{c['widths'][1]}" for c in se[0]["candidates"]]
+    acc = {k: np.mean([[c for c in x["candidates"] if f"{c['widths'][0]}x{c['widths'][1]}" == k][0]["acc"] for x in se])
+           for k in keys}
+    syn = {k: np.mean([[c for c in x["candidates"] if f"{c['widths'][0]}x{c['widths'][1]}" == k][0]["synops_per_sample"]
+                       for x in se]) for k in keys}
+    fig, ax = plt.subplots(figsize=(8.4, 5))
+    ax.scatter([syn[k] / 1e6 for k in keys], [100 * acc[k] for k in keys], color=BLUE, s=22, alpha=0.75,
+               label=f"inherited weights, {len(keys)} candidates (mean of {len(se)} seeds)", zorder=3)
+    be = [r["per_seed"][s]["benchmark"] for s in seeds if "benchmark" in r["per_seed"][s]]
+    if be:
+        for k in sorted({k for b in be for k in b["independent"]}):
+            vals = [b["independent"][k]["val"] for b in be if k in b["independent"]]
+            x, y = np.mean([v["synops_per_sample"] for v in vals]) / 1e6, 100 * np.array([v["acc"] for v in vals])
+            ax.errorbar(x, y.mean(), yerr=y.std(ddof=1) if len(y) > 1 else 0, color=ORANGE, marker="s", markersize=7,
+                        capsize=3, linestyle="none", zorder=4)
+            ax.annotate(k, (x, y.mean()), xytext=(6, -10), textcoords="offset points", fontsize=8, color=INK2)
+            if k in acc:
+                ax.plot([syn[k] / 1e6, x], [100 * acc[k], y.mean()], color=INK2, linewidth=0.8, alpha=0.6)
+        ax.errorbar([], [], color=ORANGE, marker="s", linestyle="none", label="independently trained (mean ± std)")
+        for name in sorted({k for b in be for k in b["reference"]}):
+            vals = [b["reference"][name]["val"] for b in be if name in b["reference"]]
+            ax.scatter(np.mean([v["synops_per_sample"] for v in vals]) / 1e6, 100 * np.mean([v["acc"] for v in vals]),
+                       color=INK, marker="D", s=40, zorder=5, label=name.replace("_", " "))
+    for x in se:
+        w = x["selection"]["selected_widths"]
+        if w:
+            k = f"{w[0]}x{w[1]}"
+            ax.scatter(syn[k] / 1e6, 100 * acc[k], facecolors="none", edgecolors=INK, s=140, linewidths=1.4, zorder=6)
+    ax.scatter([], [], facecolors="none", edgecolors=INK, s=140, linewidths=1.4, label="selected (any seed)")
+    ax.set_xlabel("estimated synaptic operations per sample on validation (millions)")
+    ax.set_ylabel("validation accuracy, %")
+    ax.set_title(f"{r['experiment']['name']}: subnet accuracy vs. cost (validation)")
+    ax.legend(fontsize=8.5, loc="lower center")
+    fig.tight_layout(); fig.savefig(os.path.join(out, "plots", "supernet_acc_vs_synops.png"), dpi=140); plt.close(fig)

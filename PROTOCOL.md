@@ -176,3 +176,125 @@ T and the encoding parameters. Pilots must use a different experiment name (for 
 Once the 5-seed run starts, the config is frozen. If the config in an existing results file
 changes, a warning is recorded in that file. A real change of plan means a new experiment
 name.
+
+---
+
+# Supernetwork protocol (weight sharing and architecture search)
+
+This second experiment type asks which hidden widths a task actually needs. The capacity a
+task does not need is the surplus that later work could repurpose into routers or
+specialist subnetworks. Configs have `"experiment_type": "supernet"`
+(`vision/configs/fmnist_supernet.json`, `text/configs/agnews_supernet.json`,
+`audio/configs/shd_supernet.json`), and the code is in `core/supernet.py`, `core/search.py`
+and `core/supernet_protocol.py`.
+
+```bash
+python run.py --config vision/configs/fmnist_supernet.json --phase all
+```
+
+The phases are `train`, `search` and `benchmark`, run in that order, plus an optional
+`timing` phase (`all` runs all of them; `timing` only if the config has a `timing` section).
+
+**Preregistration.** A config may name a preregistration file (`"preregistration"`). Its
+SHA-256 is recorded in `results.json` when the run is created, before training. Write the
+target, budget, candidate widths and ranking check into it first; see
+`vision/supernet_v2/PREREGISTRATION.md` and the templates `text/supernet_PREREGISTRATION.md`
+and `audio/supernet_PREREGISTRATION.md`.
+
+## Supernetwork
+
+One maximum-width network with two hidden LIF layers (800, 800). A subnet `(w1, w2)` uses
+the first `w1` layer-1 neurons and the first `w2` layer-2 neurons, and the weight slices
+between them. Candidate widths are chosen independently per layer and are set per modality
+in the config:
+
+| Config | Widths per layer | Tolerance | T |
+|---|---|---|---|
+| `vision/configs/fmnist_supernet.json` (v1) | {128, 256, 384, 512, 640, 800} | 1.0 pt | 25 (static) |
+| `vision/configs/fmnist_supernet_v2.json` (v2) | {32, 64, 96, 128, 256, 512, 800} | 1.0 pt | 25 (static) |
+| `text/configs/agnews_supernet.json` | {32, 64, 128, 256, 512, 800} | 1.0 pt (10k val) | 25 (static) |
+| `audio/configs/shd_supernet.json` | {64, 128, 256, 384, 512, 800} | 2.0 pts (about 1.2k val) | 100 frames of 14 ms |
+
+The tolerance should exceed the validation noise for the split size (one standard error is
+about sqrt(p(1-p)/n)).
+
+- Neuron dynamics, readout and input handling (static or temporal) are those of `core.model.SNN`.
+- Every forward pass starts from zero membrane state, so subnets never share state.
+- `extract(w1, w2)` produces a standalone `SNN` with identical logits and spikes.
+
+## Training: sandwich rule
+
+Each optimizer step does the following on one batch:
+
+1. Run the largest subnet, the smallest subnet and 2 subnets drawn uniformly at random.
+2. For each, back-propagate its loss ÷ 4. This is full backpropagation through all T
+   timesteps with the surrogate gradient. The accumulated gradient is the average of the
+   four subnet gradients.
+3. Take one Adam step.
+
+Defaults: learning rate 1e-3 with cosine decay, batch 128, and the same number of epochs as
+the modality's standalone network. The number of subnet forward and backward passes is
+logged, in total and per subnet.
+
+## Search and selection (validation only)
+
+1. Evaluate every candidate with inherited weights (no fine-tuning) on the validation
+   split. Record accuracy, cross-entropy, active neurons, active parameters, synaptic
+   operations, spikes, the share of low-rate neurons, latency and runtime.
+2. **Selection** = the lowest-cost candidate whose validation accuracy is at least the target
+   and that fits the compute budget.
+   - **Target:** by default, within 1 point of the largest subnet's validation accuracy.
+     An absolute target can be set instead or as well; the stricter one applies.
+   - **Budget:** limits on synaptic operations or parameters.
+   - **Cost metric:** synaptic operations by default.
+   - If no candidate qualifies, nothing is selected, and that is reported.
+3. **Export:** the selected subnet is written as a standalone checkpoint, and the export
+   fails unless its logits and spikes equal the supernetwork's exactly.
+
+The search code refuses the test split, and the benchmark phase refuses to run until the
+search phase is complete. Fix the target and budget before training (preregistration), and
+never change them after looking at any test numbers. Both are recorded in the results file
+as part of the config.
+
+## Benchmark (test numbers for architectures already fixed)
+
+| Benchmark | What it is |
+|---|---|
+| Inherited-weight subnets | The config's list (small, medium, large and asymmetric widths), the selected subnet, and 3 points along the validation Pareto front |
+| Independently trained subnets | The same widths and the selected widths, trained from scratch with the same optimizer, schedule, epochs, batch size and data order, one subnet per step |
+| Reference checkpoints | For Fashion-MNIST, the original full-width network (an older training schedule; reported as a reference, not as a matched control) |
+| Ranking quality | Spearman and Kendall τ between inherited and independent **validation** accuracy over the independently trained architectures |
+| Ranking subsets | Optional, descriptive only (`benchmark.ranking_subsets`): τ over named subsets, e.g. the v1 architectures for a like-for-like comparison. They never replace the primary check. |
+| Compute cost | Supernetwork training + search time, against measured independent training time. The full-grid independent cost is extrapolated from the measured trainings (labelled as an estimate). Machine load (CPU, GPU, busiest processes) is recorded with every phase. |
+| Inference | Optional (`benchmark.inference_timing`): batch-1 latency (median of N single-sample forwards, with p10 and p90) and throughput, on GPU and CPU, for each independently trained subnet |
+| Timing phase | Optional: step times as medians of short repeated bursts (robust to intermittent background load), validation-evaluation time, inference latency, and cost estimates derived from them |
+
+## Interpretation rules
+
+- **Search efficiency** may be claimed only if both hold:
+  1. supernetwork + search costs less than independently training the candidates it
+     replaces; and
+  2. the inherited-weight ranking agrees with independent training (Kendall τ ≥ 0.5 on
+     every seed).
+
+  With only 5 to 9 independently trained architectures per seed the ranking check is
+  coarse; say so. The threshold and the architecture set are fixed in the preregistration
+  and are not changed after seeing results.
+- **Weight-sharing penalty:** independent minus inherited accuracy for the same widths,
+  paired by seed. A large penalty for small subnets means their inherited accuracy
+  understates what they can do.
+- **Surplus capacity** is the difference between the largest subnet and the selected one,
+  in neurons, parameters and synaptic operations. Report it only at the target that was
+  pre-set.
+- **Warnings** (recorded in `status.warnings`, not stop conditions):
+  - the largest inherited subnet is more than 1 validation point below the independently
+    trained 800×800;
+  - Kendall τ is below 0.5.
+
+## Relation to the dormancy protocol
+
+The dormancy protocol (above) measures surplus *inside* a trained network: neurons that
+barely fire. The supernetwork measures surplus *between* architectures: width the task
+does not need. Both use the same splits, model and result conventions, so the two
+estimates of spare capacity can be compared per modality. Routers and task-specialized
+subnetworks are future work and not part of either protocol.
