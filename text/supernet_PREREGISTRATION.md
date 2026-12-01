@@ -7,7 +7,7 @@ the match, and that is the point: the rules below must be fixed before you see a
 Config: `text/configs/agnews_supernet.json`. Fashion-MNIST examples of the same document:
 `vision/supernet_v2/PREREGISTRATION.md`.
 
-Date written: ____ (before training)
+Date written: 2026-12-01 (before training)
 
 ## Fixed choices (defaults from the config; change the config *and* this file together, before training)
 
@@ -23,5 +23,5 @@ Date written: ____ (before training)
 
 ## Your notes before training (optional)
 
-- Expected outcome:
-- Any deviation from the defaults, and why:
+- Expected outcome: In Part 1 (agnews_minilm_v1), layer 1 had 0% dormant neurons while layer 2 had ~69.8% dormant neurons (<0.01 spikes/timestep) and safe sets were layer-2 only (552-573 neurons). We expect narrower layer-2 widths or asymmetric architectures (wider layer 1 than layer 2) may fall within the 1.0-point validation tolerance, and small overall widths may also perform closely given ~91.8% primary validation accuracy.
+- Any deviation from the defaults, and why: None - using all defaults in text/configs/agnews_supernet.json on Apple Silicon M5 Pro (MPS, plus CPU inference timing).
