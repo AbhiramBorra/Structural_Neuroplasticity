@@ -1,0 +1,42 @@
+[agnews_minilm_v1] ag_news: static input (384,), 4 classes, splits {'train': 110000, 'val': 10000, 'test': 7600}, device mps
+[agnews_minilm_v1] phase 1, seed 0: recycled_hard
+    best epoch  2 | test primary 91.33 always-on 91.39 gated 91.30 (routed 40%, alpha 0.75, corrected 9, damaged 11) [138s]
+[agnews_minilm_v1] phase 1, seed 0: recycled_uniform
+    best epoch  1 | test primary 91.33 always-on 91.34 gated 91.34 (routed 50%, alpha 1.0, corrected 29, damaged 28) [137s]
+[agnews_minilm_v1] phase 1, seed 0: new_hard
+    best epoch  6 | test primary 91.45 always-on 91.43 gated 91.43 (routed 3%, alpha 0.5, corrected 15, damaged 16) [185s]
+[agnews_minilm_v1] phase 1, seed 0: new_uniform
+    best epoch  8 | test primary 91.45 always-on 91.37 gated 91.42 (routed 5%, alpha 0.75, corrected 18, damaged 20) [210s]
+[agnews_minilm_v1] phase 1, seed 1: recycled_hard
+    best epoch  5 | test primary 91.54 always-on 91.68 gated 91.67 (routed 15%, alpha 0.5, corrected 17, damaged 7) [141s]
+[agnews_minilm_v1] phase 1, seed 1: recycled_uniform
+    best epoch  8 | test primary 91.54 always-on 91.62 gated 91.64 (routed 30%, alpha 0.75, corrected 38, damaged 30) [140s]
+[agnews_minilm_v1] phase 1, seed 1: new_hard
+    best epoch  4 | test primary 91.72 always-on 91.68 gated 91.68 (routed 2%, alpha 1.5, corrected 21, damaged 24) [169s]
+[agnews_minilm_v1] phase 1, seed 1: new_uniform
+    best epoch  1 | test primary 91.72 always-on 91.84 gated 91.84 (routed 2%, alpha 1.0, corrected 13, damaged 4) [169s]
+[agnews_minilm_v1] phase 1, seed 2: recycled_hard
+    best epoch  4 | test primary 91.37 always-on 91.49 gated 91.39 (routed 30%, alpha 1.5, corrected 32, damaged 30) [139s]
+[agnews_minilm_v1] phase 1, seed 2: recycled_uniform
+    best epoch 28 | test primary 91.37 always-on 91.53 gated 91.49 (routed 20%, alpha 0.5, corrected 35, damaged 26) [133s]
+[agnews_minilm_v1] phase 1, seed 2: new_hard
+    best epoch  6 | test primary 91.49 always-on 91.57 gated 91.57 (routed 5%, alpha 1.0, corrected 31, damaged 25) [178s]
+[agnews_minilm_v1] phase 1, seed 2: new_uniform
+    best epoch 12 | test primary 91.49 always-on 91.50 gated 91.54 (routed 3%, alpha 0.75, corrected 34, damaged 30) [172s]
+[agnews_minilm_v1] phase 1, seed 3: recycled_hard
+    best epoch  3 | test primary 91.41 always-on 91.37 gated 91.18 (routed 30%, alpha 2.0, corrected 37, damaged 54) [141s]
+[agnews_minilm_v1] phase 1, seed 3: recycled_uniform
+    best epoch  4 | test primary 91.41 always-on 91.45 gated 91.45 (routed 30%, alpha 1.0, corrected 27, damaged 24) [141s]
+[agnews_minilm_v1] phase 1, seed 3: new_hard
+    best epoch  2 | test primary 91.46 always-on 91.49 gated 91.46 (routed 3%, alpha 0.75, corrected 10, damaged 10) [176s]
+[agnews_minilm_v1] phase 1, seed 3: new_uniform
+    best epoch  7 | test primary 91.46 always-on 91.46 gated 91.53 (routed 3%, alpha 0.75, corrected 34, damaged 29) [174s]
+[agnews_minilm_v1] phase 1, seed 4: recycled_hard
+    best epoch 11 | test primary 91.54 always-on 91.24 gated 91.18 (routed 5%, alpha 1.0, corrected 24, damaged 51) [140s]
+[agnews_minilm_v1] phase 1, seed 4: recycled_uniform
+    best epoch  7 | test primary 91.54 always-on 91.59 gated 91.58 (routed 15%, alpha 1.0, corrected 18, damaged 15) [140s]
+[agnews_minilm_v1] phase 1, seed 4: new_hard
+    best epoch 28 | test primary 91.57 always-on 91.30 gated 91.53 (routed 5%, alpha 0.25, corrected 9, damaged 12) [173s]
+[agnews_minilm_v1] phase 1, seed 4: new_uniform
+    best epoch 22 | test primary 91.57 always-on 91.30 gated 91.36 (routed 3%, alpha 1.0, corrected 24, damaged 40) [171s]
+[agnews_minilm_v1] phase 1 done in 54.4 min

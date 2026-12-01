@@ -6,3 +6,4 @@ __pycache__/
 results_smoke/
 .pytest_cache/
 *.tmp
+**/results/*/checkpoints/

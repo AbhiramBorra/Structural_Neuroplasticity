@@ -1,0 +1,264 @@
+[shd_T100_v1] shd_T100_tmax1.4_bin_random: temporal input (100, 700), 20 classes, splits {'train': 6931, 'val': 1225, 'test': 2264}, device mps
+[shd_T100_v1] phase 0, seed 0
+    epoch  1  loss 2.3051  val acc 44.82%
+    epoch  2  loss 1.2960  val acc 60.65%
+    epoch  3  loss 0.9139  val acc 75.02%
+    epoch  4  loss 0.7085  val acc 76.98%
+    epoch  5  loss 0.5811  val acc 82.04%
+    epoch  6  loss 0.4447  val acc 83.10%
+    epoch  7  loss 0.3849  val acc 87.67%
+    epoch  8  loss 0.3215  val acc 89.22%
+    epoch  9  loss 0.3097  val acc 85.06%
+    epoch 10  loss 0.2687  val acc 88.57%
+    epoch 11  loss 0.2426  val acc 89.96%
+    epoch 12  loss 0.2206  val acc 89.39%
+    epoch 13  loss 0.1976  val acc 91.02%
+    epoch 14  loss 0.1663  val acc 91.84%
+    epoch 15  loss 0.1418  val acc 92.08%
+    epoch 16  loss 0.1290  val acc 89.96%
+    epoch 17  loss 0.1175  val acc 91.67%
+    epoch 18  loss 0.1099  val acc 92.33%
+    epoch 19  loss 0.0893  val acc 92.98%
+    epoch 20  loss 0.0885  val acc 93.47%
+    epoch 21  loss 0.0781  val acc 93.39%
+    epoch 22  loss 0.0706  val acc 93.31%
+    epoch 23  loss 0.0656  val acc 93.55%
+    epoch 24  loss 0.0591  val acc 93.22%
+    epoch 25  loss 0.0549  val acc 93.88%
+    epoch 26  loss 0.0532  val acc 93.55%
+    epoch 27  loss 0.0481  val acc 93.80%
+    epoch 28  loss 0.0452  val acc 93.47%
+    epoch 29  loss 0.0413  val acc 93.96%
+    epoch 30  loss 0.0386  val acc 93.88%
+    epoch 31  loss 0.0386  val acc 93.88%
+    epoch 32  loss 0.0350  val acc 94.12%
+    epoch 33  loss 0.0336  val acc 93.96%
+    epoch 34  loss 0.0330  val acc 93.96%
+    epoch 35  loss 0.0321  val acc 93.96%
+    epoch 36  loss 0.0311  val acc 94.04%
+    epoch 37  loss 0.0303  val acc 94.04%
+    epoch 38  loss 0.0301  val acc 94.04%
+    epoch 39  loss 0.0297  val acc 94.12%
+    epoch 40  loss 0.0295  val acc 94.20%
+    val 94.20%  test 75.44%  dormant L1 34.4% L2 17.4%  oracle gain (val) 4.73 pts  [318s train]
+[shd_T100_v1] phase 0, seed 1
+    epoch  1  loss 2.3256  val acc 44.57%
+    epoch  2  loss 1.2791  val acc 62.20%
+    epoch  3  loss 0.8940  val acc 74.12%
+    epoch  4  loss 0.6811  val acc 75.59%
+    epoch  5  loss 0.5413  val acc 86.04%
+    epoch  6  loss 0.4448  val acc 82.37%
+    epoch  7  loss 0.3607  val acc 85.47%
+    epoch  8  loss 0.3254  val acc 89.06%
+    epoch  9  loss 0.2705  val acc 88.98%
+    epoch 10  loss 0.2362  val acc 89.39%
+    epoch 11  loss 0.2428  val acc 91.43%
+    epoch 12  loss 0.1926  val acc 91.27%
+    epoch 13  loss 0.1735  val acc 92.65%
+    epoch 14  loss 0.1511  val acc 89.39%
+    epoch 15  loss 0.1352  val acc 92.82%
+    epoch 16  loss 0.1287  val acc 90.86%
+    epoch 17  loss 0.1078  val acc 92.57%
+    epoch 18  loss 0.1019  val acc 93.06%
+    epoch 19  loss 0.0843  val acc 93.39%
+    epoch 20  loss 0.0941  val acc 92.08%
+    epoch 21  loss 0.0725  val acc 93.22%
+    epoch 22  loss 0.0706  val acc 92.16%
+    epoch 23  loss 0.0695  val acc 93.88%
+    epoch 24  loss 0.0540  val acc 93.71%
+    epoch 25  loss 0.0478  val acc 93.88%
+    epoch 26  loss 0.0443  val acc 94.12%
+    epoch 27  loss 0.0418  val acc 93.80%
+    epoch 28  loss 0.0418  val acc 94.20%
+    epoch 29  loss 0.0367  val acc 94.29%
+    epoch 30  loss 0.0341  val acc 94.12%
+    epoch 31  loss 0.0333  val acc 94.12%
+    epoch 32  loss 0.0313  val acc 94.04%
+    epoch 33  loss 0.0300  val acc 94.20%
+    epoch 34  loss 0.0291  val acc 94.04%
+    epoch 35  loss 0.0280  val acc 94.29%
+    epoch 36  loss 0.0274  val acc 94.12%
+    epoch 37  loss 0.0269  val acc 94.12%
+    epoch 38  loss 0.0265  val acc 94.12%
+    epoch 39  loss 0.0262  val acc 94.20%
+    epoch 40  loss 0.0260  val acc 94.20%
+    val 94.20%  test 76.10%  dormant L1 35.4% L2 16.2%  oracle gain (val) 4.73 pts  [310s train]
+[shd_T100_v1] phase 0, seed 2
+    epoch  1  loss 2.3755  val acc 42.86%
+    epoch  2  loss 1.3436  val acc 64.33%
+    epoch  3  loss 0.9489  val acc 72.90%
+    epoch  4  loss 0.7048  val acc 72.90%
+    epoch  5  loss 0.6134  val acc 78.45%
+    epoch  6  loss 0.4984  val acc 82.69%
+    epoch  7  loss 0.4060  val acc 86.53%
+    epoch  8  loss 0.3760  val acc 84.57%
+    epoch  9  loss 0.3128  val acc 87.59%
+    epoch 10  loss 0.2603  val acc 89.88%
+    epoch 11  loss 0.2385  val acc 90.45%
+    epoch 12  loss 0.2085  val acc 89.06%
+    epoch 13  loss 0.1943  val acc 89.96%
+    epoch 14  loss 0.1752  val acc 92.00%
+    epoch 15  loss 0.1509  val acc 91.51%
+    epoch 16  loss 0.1353  val acc 91.02%
+    epoch 17  loss 0.1240  val acc 90.69%
+    epoch 18  loss 0.1152  val acc 92.65%
+    epoch 19  loss 0.1043  val acc 90.78%
+    epoch 20  loss 0.1023  val acc 91.18%
+    epoch 21  loss 0.0912  val acc 92.90%
+    epoch 22  loss 0.0845  val acc 92.90%
+    epoch 23  loss 0.0698  val acc 92.98%
+    epoch 24  loss 0.0642  val acc 93.88%
+    epoch 25  loss 0.0581  val acc 93.06%
+    epoch 26  loss 0.0560  val acc 92.98%
+    epoch 27  loss 0.0529  val acc 93.55%
+    epoch 28  loss 0.0485  val acc 93.06%
+    epoch 29  loss 0.0491  val acc 93.55%
+    epoch 30  loss 0.0427  val acc 93.88%
+    epoch 31  loss 0.0409  val acc 93.80%
+    epoch 32  loss 0.0385  val acc 93.47%
+    epoch 33  loss 0.0371  val acc 93.96%
+    epoch 34  loss 0.0360  val acc 93.31%
+    epoch 35  loss 0.0355  val acc 93.63%
+    epoch 36  loss 0.0344  val acc 93.63%
+    epoch 37  loss 0.0336  val acc 93.55%
+    epoch 38  loss 0.0332  val acc 93.47%
+    epoch 39  loss 0.0328  val acc 93.55%
+    epoch 40  loss 0.0326  val acc 93.55%
+    val 93.55%  test 75.44%  dormant L1 42.0% L2 20.1%  oracle gain (val) 5.63 pts  [315s train]
+[shd_T100_v1] phase 0, seed 3
+    epoch  1  loss 2.3686  val acc 45.55%
+    epoch  2  loss 1.2981  val acc 60.00%
+    epoch  3  loss 0.9429  val acc 69.88%
+    epoch  4  loss 0.7307  val acc 80.33%
+    epoch  5  loss 0.5472  val acc 83.92%
+    epoch  6  loss 0.4679  val acc 86.29%
+    epoch  7  loss 0.3827  val acc 87.67%
+    epoch  8  loss 0.3209  val acc 88.00%
+    epoch  9  loss 0.2765  val acc 89.63%
+    epoch 10  loss 0.2377  val acc 89.31%
+    epoch 11  loss 0.2385  val acc 90.45%
+    epoch 12  loss 0.1872  val acc 91.02%
+    epoch 13  loss 0.1691  val acc 91.10%
+    epoch 14  loss 0.1473  val acc 90.86%
+    epoch 15  loss 0.1298  val acc 92.49%
+    epoch 16  loss 0.1204  val acc 91.18%
+    epoch 17  loss 0.1061  val acc 91.84%
+    epoch 18  loss 0.1081  val acc 92.98%
+    epoch 19  loss 0.0992  val acc 93.06%
+    epoch 20  loss 0.0781  val acc 93.88%
+    epoch 21  loss 0.0757  val acc 92.73%
+    epoch 22  loss 0.0628  val acc 94.20%
+    epoch 23  loss 0.0561  val acc 93.22%
+    epoch 24  loss 0.0505  val acc 94.37%
+    epoch 25  loss 0.0467  val acc 93.80%
+    epoch 26  loss 0.0430  val acc 93.71%
+    epoch 27  loss 0.0396  val acc 93.71%
+    epoch 28  loss 0.0381  val acc 94.04%
+    epoch 29  loss 0.0356  val acc 94.61%
+    epoch 30  loss 0.0329  val acc 93.88%
+    epoch 31  loss 0.0316  val acc 94.12%
+    epoch 32  loss 0.0298  val acc 94.53%
+    epoch 33  loss 0.0287  val acc 94.20%
+    epoch 34  loss 0.0282  val acc 94.45%
+    epoch 35  loss 0.0271  val acc 94.20%
+    epoch 36  loss 0.0264  val acc 94.53%
+    epoch 37  loss 0.0257  val acc 94.20%
+    epoch 38  loss 0.0254  val acc 94.53%
+    epoch 39  loss 0.0251  val acc 94.61%
+    epoch 40  loss 0.0249  val acc 94.53%
+    val 94.53%  test 76.24%  dormant L1 41.6% L2 16.4%  oracle gain (val) 4.33 pts  [313s train]
+[shd_T100_v1] phase 0, seed 4
+    epoch  1  loss 2.3521  val acc 45.31%
+    epoch  2  loss 1.2884  val acc 64.33%
+    epoch  3  loss 0.9139  val acc 70.78%
+    epoch  4  loss 0.7261  val acc 76.90%
+    epoch  5  loss 0.6059  val acc 82.69%
+    epoch  6  loss 0.4701  val acc 82.86%
+    epoch  7  loss 0.3729  val acc 87.10%
+    epoch  8  loss 0.3229  val acc 88.24%
+    epoch  9  loss 0.3040  val acc 89.55%
+    epoch 10  loss 0.2729  val acc 89.71%
+    epoch 11  loss 0.2297  val acc 88.98%
+    epoch 12  loss 0.2151  val acc 88.41%
+    epoch 13  loss 0.1960  val acc 90.53%
+    epoch 14  loss 0.1629  val acc 89.96%
+    epoch 15  loss 0.1690  val acc 91.51%
+    epoch 16  loss 0.1474  val acc 91.59%
+    epoch 17  loss 0.1222  val acc 91.43%
+    epoch 18  loss 0.1046  val acc 91.67%
+    epoch 19  loss 0.0968  val acc 91.35%
+    epoch 20  loss 0.0866  val acc 92.41%
+    epoch 21  loss 0.0807  val acc 93.31%
+    epoch 22  loss 0.0791  val acc 92.90%
+    epoch 23  loss 0.0746  val acc 92.90%
+    epoch 24  loss 0.0619  val acc 93.47%
+    epoch 25  loss 0.0567  val acc 93.63%
+    epoch 26  loss 0.0532  val acc 93.88%
+    epoch 27  loss 0.0522  val acc 93.39%
+    epoch 28  loss 0.0472  val acc 93.55%
+    epoch 29  loss 0.0447  val acc 93.55%
+    epoch 30  loss 0.0429  val acc 93.88%
+    epoch 31  loss 0.0394  val acc 93.47%
+    epoch 32  loss 0.0381  val acc 94.12%
+    epoch 33  loss 0.0366  val acc 93.71%
+    epoch 34  loss 0.0351  val acc 93.88%
+    epoch 35  loss 0.0342  val acc 93.96%
+    epoch 36  loss 0.0335  val acc 93.88%
+    epoch 37  loss 0.0327  val acc 93.88%
+    epoch 38  loss 0.0323  val acc 93.88%
+    epoch 39  loss 0.0319  val acc 93.88%
+    epoch 40  loss 0.0318  val acc 93.96%
+    val 93.96%  test 76.99%  dormant L1 35.9% L2 19.1%  oracle gain (val) 5.14 pts  [315s train]
+[shd_T100_v1] phase 0 done in 26.3 min
+[shd_T100_v1] phase 0b, seed 0
+    safe dormant set: rate < 0.001  ->  210 / 103 neurons (val change -0.16326308250427246 pts)
+[shd_T100_v1] phase 0b, seed 1
+    safe dormant set: rate < 0.003  ->  234 / 109 neurons (val change -0.16326308250427246 pts)
+[shd_T100_v1] phase 0b, seed 2
+    safe dormant set: rate < 0.003  ->  294 / 130 neurons (val change -0.40816664695739746 pts)
+[shd_T100_v1] phase 0b, seed 3
+    safe dormant set: rate < 0.003  ->  277 / 98 neurons (val change 0.0 pts)
+[shd_T100_v1] phase 0b, seed 4
+    safe dormant set: rate < 0.003  ->  250 / 127 neurons (val change -0.32653212547302246 pts)
+[shd_T100_v1] phase 0b done in 2.2 min
+[shd_T100_v1] phase 1, seed 0: recycled_hard
+    best epoch 11 | test primary 75.53 always-on 75.57 gated 75.62 (routed 6%, alpha 1.0, corrected 5, damaged 3) [114s]
+[shd_T100_v1] phase 1, seed 0: recycled_uniform
+    best epoch 16 | test primary 75.53 always-on 75.62 gated 75.49 (routed 6%, alpha 0.5, corrected 2, damaged 3) [115s]
+[shd_T100_v1] phase 1, seed 0: new_hard
+    best epoch  9 | test primary 75.44 always-on 75.40 gated 75.40 (routed 6%, alpha 1.0, corrected 1, damaged 2) [137s]
+[shd_T100_v1] phase 1, seed 0: new_uniform
+    best epoch  0 | test primary 75.44 always-on 75.44 gated 75.44 (routed 0%, alpha 1.0, corrected 0, damaged 0) [138s]
+[shd_T100_v1] phase 1, seed 1: recycled_hard
+    best epoch 26 | test primary 75.88 always-on 76.33 gated 76.50 (routed 58%, alpha 2.0, corrected 37, damaged 23) [115s]
+[shd_T100_v1] phase 1, seed 1: recycled_uniform
+    best epoch 28 | test primary 75.88 always-on 76.19 gated 76.19 (routed 24%, alpha 1.0, corrected 23, damaged 16) [115s]
+[shd_T100_v1] phase 1, seed 1: new_hard
+    best epoch 25 | test primary 76.10 always-on 76.06 gated 76.02 (routed 8%, alpha 1.0, corrected 5, damaged 7) [139s]
+[shd_T100_v1] phase 1, seed 1: new_uniform
+    best epoch 11 | test primary 76.10 always-on 76.06 gated 76.15 (routed 8%, alpha 1.5, corrected 4, damaged 3) [140s]
+[shd_T100_v1] phase 1, seed 2: recycled_hard
+    best epoch 24 | test primary 75.35 always-on 75.66 gated 75.66 (routed 64%, alpha 1.0, corrected 28, damaged 21) [116s]
+[shd_T100_v1] phase 1, seed 2: recycled_uniform
+    best epoch 14 | test primary 75.35 always-on 75.49 gated 75.35 (routed 38%, alpha 1.5, corrected 19, damaged 19) [116s]
+[shd_T100_v1] phase 1, seed 2: new_hard
+    best epoch  9 | test primary 75.44 always-on 75.53 gated 75.53 (routed 6%, alpha 1.0, corrected 6, damaged 4) [146s]
+[shd_T100_v1] phase 1, seed 2: new_uniform
+    best epoch 19 | test primary 75.44 always-on 75.35 gated 75.04 (routed 6%, alpha 1.5, corrected 4, damaged 13) [147s]
+[shd_T100_v1] phase 1, seed 3: recycled_hard
+    best epoch 28 | test primary 76.15 always-on 76.19 gated 76.19 (routed 37%, alpha 1.0, corrected 13, damaged 12) [115s]
+[shd_T100_v1] phase 1, seed 3: recycled_uniform
+    best epoch 12 | test primary 76.15 always-on 76.15 gated 76.15 (routed 37%, alpha 1.0, corrected 8, damaged 8) [116s]
+[shd_T100_v1] phase 1, seed 3: new_hard
+    best epoch 26 | test primary 76.24 always-on 76.37 gated 76.33 (routed 7%, alpha 1.0, corrected 7, damaged 5) [143s]
+[shd_T100_v1] phase 1, seed 3: new_uniform
+    best epoch 21 | test primary 76.24 always-on 76.28 gated 76.28 (routed 7%, alpha 1.0, corrected 1, damaged 0) [144s]
+[shd_T100_v1] phase 1, seed 4: recycled_hard
+    best epoch 23 | test primary 77.08 always-on 76.81 gated 76.55 (routed 57%, alpha 1.5, corrected 17, damaged 29) [115s]
+[shd_T100_v1] phase 1, seed 4: recycled_uniform
+    best epoch  4 | test primary 77.08 always-on 76.90 gated 76.99 (routed 7%, alpha 2.0, corrected 19, damaged 21) [117s]
+[shd_T100_v1] phase 1, seed 4: new_hard
+    best epoch 17 | test primary 76.99 always-on 76.86 gated 76.90 (routed 7%, alpha 1.0, corrected 3, damaged 5) [141s]
+[shd_T100_v1] phase 1, seed 4: new_uniform
+    best epoch  0 | test primary 76.99 always-on 76.99 gated 76.99 (routed 0%, alpha 1.0, corrected 0, damaged 0) [142s]
+[shd_T100_v1] phase 1 done in 44.5 min

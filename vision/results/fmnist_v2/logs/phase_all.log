@@ -1,0 +1,118 @@
+  0%|                                              | 0.00/26.4M [00:00<?, ?B/s]  0%|                                      | 32.8k/26.4M [00:00<01:58, 223kB/s]  0%|                                      | 65.5k/26.4M [00:00<02:05, 210kB/s]  0%|▏                                      | 131k/26.4M [00:00<01:26, 303kB/s]  1%|▎                                      | 229k/26.4M [00:00<01:01, 424kB/s]  2%|▋                                      | 459k/26.4M [00:00<00:33, 782kB/s]  3%|█                                     | 754k/26.4M [00:00<00:22, 1.12MB/s]  6%|██                                   | 1.47M/26.4M [00:01<00:11, 2.12MB/s]  9%|███▍                                 | 2.46M/26.4M [00:01<00:07, 3.34MB/s] 18%|██████▊                              | 4.88M/26.4M [00:01<00:03, 7.00MB/s] 30%|██████████▉                          | 7.80M/26.4M [00:01<00:01, 9.55MB/s] 45%|████████████████▋                    | 11.9M/26.4M [00:01<00:01, 13.8MB/s] 61%|██████████████████████▌              | 16.1M/26.4M [00:02<00:00, 17.2MB/s] 77%|████████████████████████████▎        | 20.2M/26.4M [00:02<00:00, 18.6MB/s] 92%|██████████████████████████████████   | 24.3M/26.4M [00:02<00:00, 20.1MB/s]100%|█████████████████████████████████████| 26.4M/26.4M [00:02<00:00, 11.1MB/s]
+  0%|                                              | 0.00/29.5k [00:00<?, ?B/s]100%|██████████████████████████████████████| 29.5k/29.5k [00:00<00:00, 184kB/s]100%|██████████████████████████████████████| 29.5k/29.5k [00:00<00:00, 184kB/s]
+  0%|                                              | 0.00/4.42M [00:00<?, ?B/s]  1%|▎                                     | 32.8k/4.42M [00:00<00:22, 196kB/s]  1%|▌                                     | 65.5k/4.42M [00:00<00:21, 199kB/s]  3%|█▏                                     | 131k/4.42M [00:00<00:16, 267kB/s]  5%|██                                     | 229k/4.42M [00:00<00:10, 389kB/s] 10%|████                                   | 459k/4.42M [00:00<00:05, 741kB/s] 20%|███████▌                              | 885k/4.42M [00:01<00:02, 1.28MB/s] 30%|██████████▉                          | 1.31M/4.42M [00:01<00:01, 1.71MB/s] 56%|████████████████████▌                | 2.46M/4.42M [00:01<00:00, 3.34MB/s]100%|█████████████████████████████████████| 4.42M/4.42M [00:01<00:00, 3.18MB/s]
+  0%|                                              | 0.00/5.15k [00:00<?, ?B/s]100%|█████████████████████████████████████| 5.15k/5.15k [00:00<00:00, 61.3MB/s]
+[fmnist_v2] fashion_mnist: static input (784,), 10 classes, splits {'train': 50000, 'pool': 7000, 'val': 3000, 'test': 10000}, device mps
+[fmnist_v2] phase 0, seed 0
+    epoch  1  loss 0.5064  val acc 82.90%
+    epoch  2  loss 0.3729  val acc 86.37%
+    epoch  3  loss 0.3333  val acc 86.07%
+    epoch  4  loss 0.3122  val acc 86.77%
+    epoch  5  loss 0.2836  val acc 87.63%
+    epoch  6  loss 0.2603  val acc 89.10%
+    epoch  7  loss 0.2362  val acc 89.03%
+    epoch  8  loss 0.2178  val acc 89.43%
+    epoch  9  loss 0.2022  val acc 89.77%
+    epoch 10  loss 0.1944  val acc 89.60%
+    val 89.60%  test 89.17%  dormant L1 47.9% L2 34.5%  oracle gain (val) 8.13 pts  [76s train]
+[fmnist_v2] phase 0, seed 1
+    epoch  1  loss 0.5117  val acc 84.87%
+    epoch  2  loss 0.3795  val acc 85.13%
+    epoch  3  loss 0.3356  val acc 86.30%
+    epoch  4  loss 0.3112  val acc 87.67%
+    epoch  5  loss 0.2840  val acc 87.13%
+    epoch  6  loss 0.2650  val acc 88.80%
+    epoch  7  loss 0.2391  val acc 88.73%
+    epoch  8  loss 0.2195  val acc 89.10%
+    epoch  9  loss 0.2060  val acc 89.50%
+    epoch 10  loss 0.1980  val acc 89.53%
+    val 89.53%  test 89.13%  dormant L1 49.4% L2 38.1%  oracle gain (val) 7.90 pts  [77s train]
+[fmnist_v2] phase 0, seed 2
+    epoch  1  loss 0.5075  val acc 83.50%
+    epoch  2  loss 0.3740  val acc 84.07%
+    epoch  3  loss 0.3406  val acc 86.73%
+    epoch  4  loss 0.3136  val acc 85.00%
+    epoch  5  loss 0.2872  val acc 88.40%
+    epoch  6  loss 0.2628  val acc 88.00%
+    epoch  7  loss 0.2390  val acc 89.07%
+    epoch  8  loss 0.2209  val acc 89.50%
+    epoch  9  loss 0.2054  val acc 89.87%
+    epoch 10  loss 0.1978  val acc 89.83%
+    val 89.83%  test 89.13%  dormant L1 48.2% L2 37.3%  oracle gain (val) 7.80 pts  [77s train]
+[fmnist_v2] phase 0, seed 3
+    epoch  1  loss 0.5098  val acc 84.00%
+    epoch  2  loss 0.3700  val acc 86.47%
+    epoch  3  loss 0.3395  val acc 87.03%
+    epoch  4  loss 0.3062  val acc 87.00%
+    epoch  5  loss 0.2860  val acc 87.60%
+    epoch  6  loss 0.2632  val acc 88.77%
+    epoch  7  loss 0.2390  val acc 88.40%
+    epoch  8  loss 0.2199  val acc 89.33%
+    epoch  9  loss 0.2047  val acc 89.43%
+    epoch 10  loss 0.1971  val acc 89.50%
+    val 89.50%  test 89.07%  dormant L1 45.9% L2 36.6%  oracle gain (val) 7.83 pts  [77s train]
+[fmnist_v2] phase 0, seed 4
+    epoch  1  loss 0.5100  val acc 83.60%
+    epoch  2  loss 0.3732  val acc 86.60%
+    epoch  3  loss 0.3383  val acc 86.50%
+    epoch  4  loss 0.3134  val acc 87.90%
+    epoch  5  loss 0.2861  val acc 87.90%
+    epoch  6  loss 0.2614  val acc 88.80%
+    epoch  7  loss 0.2393  val acc 89.10%
+    epoch  8  loss 0.2198  val acc 89.70%
+    epoch  9  loss 0.2050  val acc 89.80%
+    epoch 10  loss 0.1974  val acc 89.97%
+    val 89.97%  test 89.04%  dormant L1 48.2% L2 31.6%  oracle gain (val) 7.67 pts  [79s train]
+[fmnist_v2] phase 0 done in 6.6 min
+[fmnist_v2] phase 0b, seed 0
+    safe dormant set: rate < 0.01  ->  383 / 276 neurons (val change -0.10000467300415039 pts)
+[fmnist_v2] phase 0b, seed 1
+    safe dormant set: rate < 0.01  ->  395 / 305 neurons (val change -0.06666779518127441 pts)
+[fmnist_v2] phase 0b, seed 2
+    safe dormant set: rate < 0.01  ->  386 / 298 neurons (val change 0.0 pts)
+[fmnist_v2] phase 0b, seed 3
+    safe dormant set: rate < 0.01  ->  367 / 293 neurons (val change 0.0 pts)
+[fmnist_v2] phase 0b, seed 4
+    safe dormant set: rate < 0.01  ->  386 / 253 neurons (val change -0.13333559036254883 pts)
+[fmnist_v2] phase 0b done in 1.4 min
+[fmnist_v2] phase 1, seed 0: recycled_hard
+    best epoch 29 | test primary 89.19 always-on 89.08 gated 88.92 (routed 21%, alpha 1.5, corrected 98, damaged 125) [86s]
+[fmnist_v2] phase 1, seed 0: recycled_uniform
+    best epoch 17 | test primary 89.19 always-on 88.92 gated 88.97 (routed 10%, alpha 1.0, corrected 54, damaged 76) [72s]
+[fmnist_v2] phase 1, seed 0: new_hard
+    best epoch 28 | test primary 89.17 always-on 89.24 gated 89.30 (routed 5%, alpha 0.75, corrected 51, damaged 38) [93s]
+[fmnist_v2] phase 1, seed 0: new_uniform
+    best epoch  4 | test primary 89.17 always-on 89.24 gated 89.22 (routed 2%, alpha 1.5, corrected 42, damaged 37) [87s]
+[fmnist_v2] phase 1, seed 1: recycled_hard
+    best epoch 17 | test primary 89.11 always-on 88.96 gated 89.01 (routed 5%, alpha 1.5, corrected 92, damaged 102) [67s]
+[fmnist_v2] phase 1, seed 1: recycled_uniform
+    best epoch 27 | test primary 89.11 always-on 89.10 gated 89.09 (routed 3%, alpha 1.0, corrected 56, damaged 58) [68s]
+[fmnist_v2] phase 1, seed 1: new_hard
+    best epoch 26 | test primary 89.13 always-on 89.07 gated 88.90 (routed 3%, alpha 2.0, corrected 52, damaged 75) [91s]
+[fmnist_v2] phase 1, seed 1: new_uniform
+    best epoch 28 | test primary 89.13 always-on 88.87 gated 88.86 (routed 11%, alpha 1.0, corrected 56, damaged 83) [91s]
+[fmnist_v2] phase 1, seed 2: recycled_hard
+    best epoch 21 | test primary 88.94 always-on 88.95 gated 88.89 (routed 5%, alpha 1.5, corrected 68, damaged 73) [66s]
+[fmnist_v2] phase 1, seed 2: recycled_uniform
+    best epoch  5 | test primary 88.94 always-on 88.82 gated 88.69 (routed 16%, alpha 2.0, corrected 95, damaged 120) [69s]
+[fmnist_v2] phase 1, seed 2: new_hard
+    best epoch 11 | test primary 89.13 always-on 88.93 gated 88.94 (routed 10%, alpha 1.0, corrected 67, damaged 86) [85s]
+[fmnist_v2] phase 1, seed 2: new_uniform
+    best epoch 11 | test primary 89.13 always-on 89.09 gated 89.07 (routed 5%, alpha 1.5, corrected 31, damaged 37) [86s]
+[fmnist_v2] phase 1, seed 3: recycled_hard
+    best epoch 10 | test primary 89.00 always-on 88.98 gated 88.79 (routed 5%, alpha 2.0, corrected 55, damaged 76) [65s]
+[fmnist_v2] phase 1, seed 3: recycled_uniform
+    best epoch 12 | test primary 89.00 always-on 88.80 gated 89.00 (routed 3%, alpha 1.0, corrected 37, damaged 37) [65s]
+[fmnist_v2] phase 1, seed 3: new_hard
+    best epoch 24 | test primary 89.07 always-on 89.06 gated 88.97 (routed 5%, alpha 2.0, corrected 100, damaged 110) [84s]
+[fmnist_v2] phase 1, seed 3: new_uniform
+    best epoch 13 | test primary 89.07 always-on 89.12 gated 88.87 (routed 5%, alpha 2.0, corrected 81, damaged 101) [86s]
+[fmnist_v2] phase 1, seed 4: recycled_hard
+    best epoch 24 | test primary 88.87 always-on 89.14 gated 89.14 (routed 50%, alpha 1.0, corrected 73, damaged 46) [66s]
+[fmnist_v2] phase 1, seed 4: recycled_uniform
+    best epoch 17 | test primary 88.87 always-on 88.51 gated 88.51 (routed 50%, alpha 1.0, corrected 74, damaged 110) [65s]
+[fmnist_v2] phase 1, seed 4: new_hard
+    best epoch  9 | test primary 89.04 always-on 89.02 gated 89.02 (routed 5%, alpha 1.0, corrected 36, damaged 38) [86s]
+[fmnist_v2] phase 1, seed 4: new_uniform
+    best epoch 14 | test primary 89.04 always-on 88.80 gated 88.89 (routed 5%, alpha 1.0, corrected 81, damaged 96) [87s]
+[fmnist_v2] phase 1 done in 27.1 min

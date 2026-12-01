@@ -1,0 +1,12 @@
+[agnews_minilm_v1] ag_news: static input (384,), 4 classes, splits {'train': 110000, 'val': 10000, 'test': 7600}, device mps
+[agnews_minilm_v1] phase 0b, seed 0
+    safe dormant set: rate < 0.01  ->  0 / 552 neurons (val change -0.1600027084350586 pts)
+[agnews_minilm_v1] phase 0b, seed 1
+    safe dormant set: rate < 0.01  ->  0 / 552 neurons (val change -0.020003318786621094 pts)
+[agnews_minilm_v1] phase 0b, seed 2
+    safe dormant set: rate < 0.01  ->  0 / 553 neurons (val change -0.18999576568603516 pts)
+[agnews_minilm_v1] phase 0b, seed 3
+    safe dormant set: rate < 0.01  ->  0 / 563 neurons (val change -0.1699984073638916 pts)
+[agnews_minilm_v1] phase 0b, seed 4
+    safe dormant set: rate < 0.01  ->  0 / 573 neurons (val change -0.050002336502075195 pts)
+[agnews_minilm_v1] phase 0b done in 1.7 min

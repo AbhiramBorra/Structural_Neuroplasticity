@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/anaconda3/envs/ece210/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/lucas/Documents/UCSC/ECE210/Structural_Neuroplasticity
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collecting 4 items                                                             collected 27 items / 5 deselected / 22 selected                                
+
+tests/test_adapters.py::test_fashion_mnist_adapter PASSED                [  4%]
+tests/test_adapters.py::test_ag_news_adapter PASSED                      [  9%]
+tests/test_adapters.py::test_shd_adapter PASSED                          [ 13%]
+tests/test_adapters.py::test_tiny_runs_all_modalities_aggregate PASSED   [ 18%]
+tests/test_framework.py::test_static_and_temporal_shapes PASSED          [ 22%]
+tests/test_framework.py::test_static_equals_temporal_repeated PASSED     [ 27%]
+tests/test_framework.py::test_time_axis_is_axis_one_and_order_matters PASSED [ 31%]
+tests/test_framework.py::test_state_resets_between_calls_and_samples PASSED [ 36%]
+tests/test_framework.py::test_checkpoint_keys_unchanged PASSED           [ 40%]
+tests/test_framework.py::test_frozen_primary_invariance[dormant-static-both] PASSED [ 45%]
+tests/test_framework.py::test_frozen_primary_invariance[dormant-static-layer2_only] PASSED [ 50%]
+tests/test_framework.py::test_frozen_primary_invariance[dormant-temporal-both] PASSED [ 54%]
+tests/test_framework.py::test_frozen_primary_invariance[dormant-temporal-layer2_only] PASSED [ 59%]
+tests/test_framework.py::test_frozen_primary_invariance[new-static-both] PASSED [ 63%]
+tests/test_framework.py::test_frozen_primary_invariance[new-static-layer2_only] PASSED [ 68%]
+tests/test_framework.py::test_frozen_primary_invariance[new-temporal-both] PASSED [ 72%]
+tests/test_framework.py::test_frozen_primary_invariance[new-temporal-layer2_only] PASSED [ 77%]
+tests/test_framework.py::test_protocol_end_to_end[static] PASSED         [ 81%]
+tests/test_framework.py::test_protocol_end_to_end[temporal] PASSED       [ 86%]
+tests/test_framework.py::test_schema_aggregates_experiments PASSED       [ 90%]
+tests/test_framework.py::test_stop_condition_and_override PASSED         [ 95%]
+tests/test_framework.py::test_paired_statistics PASSED                   [100%]
+
+================= 22 passed, 5 deselected in 269.86s (0:04:29) =================
