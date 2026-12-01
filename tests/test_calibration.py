@@ -79,3 +79,14 @@ def test_errors():
     assert math.isnan(C.mae(p, t, []))
     with pytest.raises(ValueError):
         C.fit("bias", [], [])
+
+
+def test_margin_raises_accuracy_bar_only():
+    acc = {"800x800": 90.0, "a": 89.2, "b": 89.6}
+    syn = {"800x800": 100.0, "a": 10.0, "b": 20.0}
+    assert C.margin_feasible_set(acc, syn, "800x800", 0.0) == C.feasible_set(acc, syn, "800x800")
+    fs = C.margin_feasible_set(acc, syn, "800x800", 0.5)   # bar = 89.5
+    assert fs == {"800x800": False, "a": False, "b": True}
+    assert C.margin_feasible_set(acc, syn, "800x800", 0.25)["a"] is False   # bar = 89.25
+    with pytest.raises(ValueError):
+        C.margin_feasible_set(acc, syn, "800x800", -0.1)

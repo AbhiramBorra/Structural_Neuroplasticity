@@ -1,0 +1,583 @@
+{
+ "analysis": "post hoc exploratory verification; validation only; test split never evaluated",
+ "rule": {
+  "reference": "800x800",
+  "max_drop_pts": 1.0,
+  "max_synops_frac": 0.7,
+  "margin_pts": 0.25,
+  "objective": "fewest active parameters",
+  "accuracy_source_for_selection": "inherited val"
+ },
+ "protocol": "core.supernet_protocol.phase_benchmark independent training (torch/np seed = seed, train_standalone with config['supernet']), unchanged hyperparameters",
+ "config": "vision/configs/fmnist_supernet_v2.json",
+ "source": "vision/results/fmnist_supernet_v2/results.json",
+ "dataset_manifest_sha256": "500d2de35df615b487f330c133877a79310df7b90a46c7f1efd0ae355c773137",
+ "environment": {
+  "git_commit": "2e83ca9204ea553bdd76d884fd4698cff9ace349",
+  "git_dirty": true,
+  "device": "cuda",
+  "versions": {
+   "python": "3.12.7",
+   "torch": "2.6.0+cu124",
+   "snntorch": "1.0.0",
+   "numpy": "2.5.4"
+  }
+ },
+ "started_utc": "2026-12-01T05:16:49Z",
+ "pipeline_check": {
+  "0": {
+   "128x64": {
+    "recorded_val_acc": 0.8826666666666667,
+    "reprofiled_val_acc": 0.8826666666666667,
+    "recorded_val_synops": 1312934.6133333333,
+    "reprofiled_val_synops": 1312934.6133333333
+   },
+   "800x800": {
+    "recorded_val_acc": 0.9006666666666666,
+    "reprofiled_val_acc": 0.9006666666666666,
+    "recorded_val_synops": 9062109.866666667,
+    "reprofiled_val_synops": 9062109.866666667
+   }
+  },
+  "1": {
+   "96x32": {
+    "recorded_val_acc": 0.8876666666666667,
+    "reprofiled_val_acc": 0.8876666666666667,
+    "recorded_val_synops": 957379.5626666667,
+    "reprofiled_val_synops": 957379.5626666667
+   },
+   "800x800": {
+    "recorded_val_acc": 0.8963333333333333,
+    "reprofiled_val_acc": 0.8963333333333333,
+    "recorded_val_synops": 9485399.722666666,
+    "reprofiled_val_synops": 9485399.722666666
+   }
+  },
+  "2": {
+   "96x32": {
+    "recorded_val_acc": 0.8806666666666667,
+    "reprofiled_val_acc": 0.8806666666666667,
+    "recorded_val_synops": 957000.7893333334,
+    "reprofiled_val_synops": 957000.7893333334
+   },
+   "800x800": {
+    "recorded_val_acc": 0.895,
+    "reprofiled_val_acc": 0.895,
+    "recorded_val_synops": 9307798.186666667,
+    "reprofiled_val_synops": 9307798.186666667
+   }
+  }
+ },
+ "per_seed": {
+  "0": {
+   "original_selection": "128x64",
+   "margin_selection": "256x32",
+   "widths": [
+    256,
+    32
+   ],
+   "source": "new independent training (this verification)",
+   "training": {
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.5443831918489598,
+      "elapsed_s": 79.60578870773315
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.38642011114093655,
+      "elapsed_s": 161.59176206588745
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.35326474962179616,
+      "elapsed_s": 249.33005142211914
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.33184751365190884,
+      "elapsed_s": 311.0489480495453
+     },
+     {
+      "epoch": 5,
+      "train_loss": 0.3084694911985446,
+      "elapsed_s": 394.9127833843231
+     },
+     {
+      "epoch": 6,
+      "train_loss": 0.2871207628027557,
+      "elapsed_s": 473.6384859085083
+     },
+     {
+      "epoch": 7,
+      "train_loss": 0.26716040421629805,
+      "elapsed_s": 555.8679826259613
+     },
+     {
+      "epoch": 8,
+      "train_loss": 0.2534447424971234,
+      "elapsed_s": 630.5152304172516
+     },
+     {
+      "epoch": 9,
+      "train_loss": 0.2439485218595056,
+      "elapsed_s": 709.0431654453278
+     },
+     {
+      "epoch": 10,
+      "train_loss": 0.23865360760932688,
+      "elapsed_s": 787.0382165908813
+     }
+    ],
+    "train_seconds": 787.0382165908813
+   },
+   "wall_seconds": 787.0382165908813,
+   "system_load": {
+    "seconds": 792.4768619537354,
+    "sample_interval_s": 5.0,
+    "cpu_percent": {
+     "n": 154,
+     "mean": 29.655194805194803,
+     "median": 29.85,
+     "p90": 32.9,
+     "max": 35.4
+    },
+    "gpu_util_percent": {
+     "n": 154,
+     "mean": 27.974025974025974,
+     "median": 28.5,
+     "p90": 41.0,
+     "max": 53.0
+    },
+    "busiest_processes_at_start": [
+     {
+      "name": "System Idle Process",
+      "cpu_percent": 1063.8
+     },
+     {
+      "name": "chrome.exe",
+      "cpu_percent": 99.6
+     },
+     {
+      "name": "claude.exe",
+      "cpu_percent": 63.0
+     },
+     {
+      "name": "dwm.exe",
+      "cpu_percent": 39.0
+     },
+     {
+      "name": "SystemSettings.exe",
+      "cpu_percent": 38.3
+     },
+     {
+      "name": "System",
+      "cpu_percent": 31.6
+     },
+     {
+      "name": "svchost.exe",
+      "cpu_percent": 20.2
+     },
+     {
+      "name": "AsusFanControlService.exe",
+      "cpu_percent": 18.1
+     }
+    ],
+    "logical_cpus": 16
+   },
+   "val": {
+    "widths": [
+     256,
+     32
+    ],
+    "acc": 0.892,
+    "ce": 0.3104894307454427,
+    "active_neurons": 288,
+    "active_params": 209514,
+    "synops_per_sample": 2546398.0373333334,
+    "spikes_per_sample": 2127.231,
+    "mean_rate": {
+     "layer1": 0.2853742241859436,
+     "layer2": 0.37604498863220215
+    },
+    "low_rate_frac": {
+     "layer1": 0.28515625,
+     "layer2": 0.0625,
+     "threshold": 0.01
+    }
+   },
+   "additional_training_runs": 1,
+   "checkpoint": "vision/results/fmnist_margin_verification/checkpoints/independent_seed0_256x32.pt",
+   "check": {
+    "independent_val_acc": 89.2,
+    "reference_val_acc": 90.06666666666666,
+    "accuracy_bar": 89.06666666666666,
+    "margin_to_bar_pts": 0.13333333333333997,
+    "synops_ratio": 0.2809939489588179,
+    "accuracy_ok": true,
+    "synops_ok": true,
+    "feasible": true
+   },
+   "original_check": {
+    "independent_val_acc": 88.26666666666667,
+    "margin_to_bar_pts": -0.7999999999999972,
+    "synops_ratio": 0.14488178058431248,
+    "feasible": false
+   },
+   "inherited": {
+    "original": {
+     "val_acc": 88.3,
+     "params": 109386,
+     "synops": 1305563.648
+    },
+    "margin": {
+     "val_acc": 88.56666666666668,
+     "params": 209514,
+     "synops": 2528749.4826666666
+    }
+   }
+  },
+  "1": {
+   "original_selection": "96x32",
+   "margin_selection": "96x128",
+   "widths": [
+    96,
+    128
+   ],
+   "source": "new independent training (this verification)",
+   "training": {
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.5493927485192828,
+      "elapsed_s": 84.78391742706299
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.3905204723939261,
+      "elapsed_s": 165.10223031044006
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.3539639176310176,
+      "elapsed_s": 239.07291746139526
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.3289323061933298,
+      "elapsed_s": 315.13455605506897
+     },
+     {
+      "epoch": 5,
+      "train_loss": 0.30685363538429866,
+      "elapsed_s": 384.8763835430145
+     },
+     {
+      "epoch": 6,
+      "train_loss": 0.28875781870101724,
+      "elapsed_s": 441.5863938331604
+     },
+     {
+      "epoch": 7,
+      "train_loss": 0.27049034849152237,
+      "elapsed_s": 505.0871443748474
+     },
+     {
+      "epoch": 8,
+      "train_loss": 0.2561507053920985,
+      "elapsed_s": 563.8156621456146
+     },
+     {
+      "epoch": 9,
+      "train_loss": 0.24642755413223105,
+      "elapsed_s": 624.1897602081299
+     },
+     {
+      "epoch": 10,
+      "train_loss": 0.2415896317042658,
+      "elapsed_s": 683.9967067241669
+     }
+    ],
+    "train_seconds": 683.9967067241669
+   },
+   "wall_seconds": 683.9967067241669,
+   "system_load": {
+    "seconds": 690.0576732158661,
+    "sample_interval_s": 5.0,
+    "cpu_percent": {
+     "n": 134,
+     "mean": 27.132835820895522,
+     "median": 27.85,
+     "p90": 32.74,
+     "max": 40.8
+    },
+    "gpu_util_percent": {
+     "n": 134,
+     "mean": 24.529850746268657,
+     "median": 25.0,
+     "p90": 38.7,
+     "max": 48.0
+    },
+    "busiest_processes_at_start": [
+     {
+      "name": "System Idle Process",
+      "cpu_percent": 1139.4
+     },
+     {
+      "name": "chrome.exe",
+      "cpu_percent": 106.9
+     },
+     {
+      "name": "SystemSettings.exe",
+      "cpu_percent": 32.5
+     },
+     {
+      "name": "dwm.exe",
+      "cpu_percent": 31.7
+     },
+     {
+      "name": "System",
+      "cpu_percent": 19.8
+     },
+     {
+      "name": "firefox.exe",
+      "cpu_percent": 16.3
+     },
+     {
+      "name": "ArmouryCrate.Service.exe",
+      "cpu_percent": 13.3
+     },
+     {
+      "name": "audiodg.exe",
+      "cpu_percent": 11.9
+     }
+    ],
+    "logical_cpus": 16
+   },
+   "val": {
+    "widths": [
+     96,
+     128
+    ],
+    "acc": 0.886,
+    "ce": 0.3174137776692708,
+    "active_neurons": 224,
+    "active_params": 89066,
+    "synops_per_sample": 1032588.3306666666,
+    "spikes_per_sample": 1407.379,
+    "mean_rate": {
+     "layer1": 0.3060033321380615,
+     "layer2": 0.2103034406900406
+    },
+    "low_rate_frac": {
+     "layer1": 0.1875,
+     "layer2": 0.0625,
+     "threshold": 0.01
+    }
+   },
+   "additional_training_runs": 1,
+   "checkpoint": "vision/results/fmnist_margin_verification/checkpoints/independent_seed1_96x128.pt",
+   "check": {
+    "independent_val_acc": 88.6,
+    "reference_val_acc": 89.63333333333333,
+    "accuracy_bar": 88.63333333333333,
+    "margin_to_bar_pts": -0.03333333333333144,
+    "synops_ratio": 0.10886081355107839,
+    "accuracy_ok": false,
+    "synops_ok": true,
+    "feasible": false
+   },
+   "original_check": {
+    "independent_val_acc": 88.76666666666667,
+    "margin_to_bar_pts": 0.13333333333333997,
+    "synops_ratio": 0.10093191543408304,
+    "feasible": true
+   },
+   "inherited": {
+    "original": {
+     "val_acc": 87.6,
+     "params": 78794,
+     "synops": 959420.3093333333
+    },
+    "margin": {
+     "val_acc": 87.86666666666667,
+     "params": 89066,
+     "synops": 1032987.264
+    }
+   }
+  },
+  "2": {
+   "original_selection": "96x32",
+   "margin_selection": "96x64",
+   "widths": [
+    96,
+    64
+   ],
+   "source": "new independent training (this verification)",
+   "training": {
+    "history": [
+     {
+      "epoch": 1,
+      "train_loss": 0.5624194825854143,
+      "elapsed_s": 75.21496224403381
+     },
+     {
+      "epoch": 2,
+      "train_loss": 0.39296775442712445,
+      "elapsed_s": 146.98864078521729
+     },
+     {
+      "epoch": 3,
+      "train_loss": 0.3567703929551117,
+      "elapsed_s": 212.1356544494629
+     },
+     {
+      "epoch": 4,
+      "train_loss": 0.33668949921875047,
+      "elapsed_s": 252.63661432266235
+     },
+     {
+      "epoch": 5,
+      "train_loss": 0.31099303432590214,
+      "elapsed_s": 329.634418964386
+     },
+     {
+      "epoch": 6,
+      "train_loss": 0.29131708513287935,
+      "elapsed_s": 409.35500264167786
+     },
+     {
+      "epoch": 7,
+      "train_loss": 0.27639811007720433,
+      "elapsed_s": 479.54060554504395
+     },
+     {
+      "epoch": 8,
+      "train_loss": 0.2631769560639511,
+      "elapsed_s": 497.8693690299988
+     },
+     {
+      "epoch": 9,
+      "train_loss": 0.2544368136188258,
+      "elapsed_s": 514.7650055885315
+     },
+     {
+      "epoch": 10,
+      "train_loss": 0.2498146514301105,
+      "elapsed_s": 531.457373380661
+     }
+    ],
+    "train_seconds": 531.457373380661
+   },
+   "wall_seconds": 531.457373380661,
+   "system_load": {
+    "seconds": 537.5272417068481,
+    "sample_interval_s": 5.0,
+    "cpu_percent": {
+     "n": 105,
+     "mean": 29.360952380952376,
+     "median": 29.4,
+     "p90": 33.46,
+     "max": 55.3
+    },
+    "gpu_util_percent": {
+     "n": 105,
+     "mean": 30.19047619047619,
+     "median": 32.0,
+     "p90": 41.60000000000001,
+     "max": 49.0
+    },
+    "busiest_processes_at_start": [
+     {
+      "name": "System Idle Process",
+      "cpu_percent": 1175.0
+     },
+     {
+      "name": "chrome.exe",
+      "cpu_percent": 75.2
+     },
+     {
+      "name": "dwm.exe",
+      "cpu_percent": 33.0
+     },
+     {
+      "name": "SystemSettings.exe",
+      "cpu_percent": 29.5
+     },
+     {
+      "name": "System",
+      "cpu_percent": 17.1
+     },
+     {
+      "name": "firefox.exe",
+      "cpu_percent": 15.6
+     },
+     {
+      "name": "svchost.exe",
+      "cpu_percent": 13.9
+     },
+     {
+      "name": "AsusFanControlService.exe",
+      "cpu_percent": 12.3
+     }
+    ],
+    "logical_cpus": 16
+   },
+   "val": {
+    "widths": [
+     96,
+     64
+    ],
+    "acc": 0.8833333333333333,
+    "ce": 0.33460842895507814,
+    "active_neurons": 160,
+    "active_params": 82218,
+    "synops_per_sample": 986687.808,
+    "spikes_per_sample": 1278.9066666666668,
+    "mean_rate": {
+     "layer1": 0.3244161307811737,
+     "layer2": 0.3126924932003021
+    },
+    "low_rate_frac": {
+     "layer1": 0.1875,
+     "layer2": 0.0625,
+     "threshold": 0.01
+    }
+   },
+   "additional_training_runs": 1,
+   "checkpoint": "vision/results/fmnist_margin_verification/checkpoints/independent_seed2_96x64.pt",
+   "check": {
+    "independent_val_acc": 88.33333333333333,
+    "reference_val_acc": 89.5,
+    "accuracy_bar": 88.5,
+    "margin_to_bar_pts": -0.1666666666666714,
+    "synops_ratio": 0.10600657515473648,
+    "accuracy_ok": false,
+    "synops_ok": true,
+    "feasible": false
+   },
+   "original_check": {
+    "independent_val_acc": 88.06666666666668,
+    "margin_to_bar_pts": -0.4333333333333229,
+    "synops_ratio": 0.10281709703420815,
+    "feasible": false
+   },
+   "inherited": {
+    "original": {
+     "val_acc": 87.8,
+     "params": 78794,
+     "synops": 956568.8533333334
+    },
+    "margin": {
+     "val_acc": 88.3,
+     "params": 82218,
+     "synops": 979534.1013333333
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-01T05:50:32Z",
+ "additional_training_runs": 3,
+ "additional_training_seconds": 2002.4922966957092
+}

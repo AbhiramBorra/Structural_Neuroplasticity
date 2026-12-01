@@ -83,7 +83,8 @@ The full table, with every calibrated pick, is in
 **Proposal rule on the same pilot (post hoc, 1 seed; not the teammate's analysis):**
 - **Raw inherited accuracy:** with the 1-point and 70%-SynOps rule, only 384×800 and 512×512
   are feasible. The pick is **384×800** (593k parameters, 60% SynOps).
-- **The SynOps ceiling binds here,** unlike on Fashion-MNIST.
+- **The SynOps ceiling excludes candidates here,** unlike on Fashion-MNIST: 512×800, 800×512
+  and 800×800 pass on accuracy alone. It does not change the pick, which is 384×800 either way.
 - **Independently trained (6 audited):** only 384×384 is feasible, 0.98 points below 800×800.
 
 **SHD architecture search is still incomplete:** one seed, not merged, and no 3-seed run. No
@@ -136,7 +137,7 @@ SHD run was started for this report.
    - It cannot change the ranking.
    - **This is a negative result,** and it should be presented as one.
 5. **The SynOps ceiling** (70%) did not bind on Fashion-MNIST; the accuracy constraint
-   decides. On the SHD pilot it does bind (1 seed).
+   decides. On the SHD pilot it excludes some candidates but does not change the pick (1 seed).
 6. **SHD architecture search is exploratory** (1 seed). The pilot selected an architecture with
    35% of the parameters and 40% of the SynOps of 800×800, about 0.3 test points lower when
    trained independently.

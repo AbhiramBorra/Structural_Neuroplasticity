@@ -69,6 +69,14 @@ def feasible_set(acc, synops, ref_key, max_drop_pts=1.0, max_synops_frac=0.70, k
             for k in keys}
 
 
+def margin_feasible_set(acc, synops, ref_key, margin_pts, max_drop_pts=1.0, max_synops_frac=0.70, keys=None):
+    """Conservative feasibility: the accuracy bar is raised by margin_pts (acc >= ref - max_drop
+    + margin), the SynOps ceiling and the reference are unchanged. margin_pts = 0 is the plain rule."""
+    if margin_pts < 0:
+        raise ValueError("margin_pts must be >= 0")
+    return feasible_set(acc, synops, ref_key, max_drop_pts - margin_pts, max_synops_frac, keys)
+
+
 def select(feas, params, synops, objective="params"):
     """Among feasible keys, the one with the fewest parameters (ties: fewer SynOps, then name)
     when objective='params', or the fewest SynOps (ties: fewer parameters) when 'synops'.
