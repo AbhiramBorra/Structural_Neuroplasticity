@@ -1,6 +1,6 @@
 # SHD (audio): dormancy findings and supernetwork architecture search
 
-Prisha Bhattacharyya (written with Claude), 2026-11-30. Branch `prisha-audio`.
+Prisha Bhattacharyya, 2026-11-30. Branch `prisha-audio`.
 
 This report answers two requests:
 
