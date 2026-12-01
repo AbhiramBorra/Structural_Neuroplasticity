@@ -33,6 +33,6 @@ Date written: 2026-11-30 (before training)
   2.6 validation points (vs ≈0.1 on AG News), mostly in layer 1. If that reflects real use of
   sparse layer-1 neurons, narrow **layer 1** subnets should lose more accuracy than narrow
   **layer 2** subnets (compare 64×800 with 800×64).
-- Expected outcome: _(write your own prediction here before training)_
+- Expected outcome: _(the selected subnet will be noticeably smaller than 800×800 but not the smallest (64×64), unlike Fashion-MNIST, because SHD's rarely-firing neurons still carry information. Narrowing layer 1 (64×800) will cost more accuracy than narrowing layer 2 (800×64).)_
 - Any deviation from the defaults, and why: one seed and `mps`, as marked above. Nothing is
   claimed from this pilot; it decides whether the 3-seed run can go ahead on this machine.
