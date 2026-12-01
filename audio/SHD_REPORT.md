@@ -30,8 +30,12 @@ and no claim in it is final.
 - **The weight-sharing shortcut ranked architectures correctly on this seed** (Kendall τ = 1.0,
   6 architectures) and cost about 4.5 independent trainings, against an estimated 36 for the
   full grid. Fashion-MNIST failed the ranking check (τ = 0.00, 0.67, 0.33).
-- **Wall-clock speed did not depend on width** on the shared RTX 3090, so the timing results
-  say nothing about efficiency. Synaptic operations do.
+- **The exact selection is fragile.** The same seed on an Apple-silicon Mac selected 256×512
+  instead of 384×384: the two sit within a few tenths of a point of the cut-off, and small
+  numerical differences between GPUs decide which one passes. The layer and ranking results
+  held on both machines.
+- **Wall-clock speed did not depend on width** on the shared RTX 3090, so the server timing
+  results say nothing about efficiency. Synaptic operations do. (On the Mac, smaller was faster.)
 
 ## 1. Part 1: why low-firing neurons matter more on SHD
 
@@ -112,8 +116,8 @@ which were not committed.
 | Selection | Lowest synaptic operations within 2.0 points of the largest subnet's validation accuracy |
 | Hardware | NVIDIA RTX 3090 (UCSC `nlp-gpu-01`, shared), torch 2.15.0+cu132; commit `a62b779` with the preregistration copied in uncommitted (`git_dirty: true`) |
 
-A second run of the same seed on an Apple-silicon Mac (`mps`) is a cross-check; it is not used
-in the numbers below.
+A second run of the same seed on an Apple-silicon Mac (`mps`) is a cross-check, reported in
+section 2.8 only; all other numbers are from the RTX 3090 run.
 
 ### 2.2 Search
 
@@ -218,12 +222,44 @@ worse to new speakers.
   are not in the repository.
 - **One seed.** All differences above are single measurements without confidence intervals.
 
+### 2.8 Cross-check: the same seed on an Apple-silicon Mac
+
+Same code, config, data and seed, run on a MacBook GPU (`mps`, from the run log). Numerical
+differences between GPUs change results by tenths of a point.
+
+| | RTX 3090 | Mac (`mps`) |
+|---|---|---|
+| Largest subnet, inherited val | 93.22% | 93.55% |
+| Cut-off (largest − 2.0) | 91.22% | 91.55% |
+| 384×384 inherited val | 91.35% (passes) | 91.43% (misses) |
+| 256×512 inherited val | 91.02% (misses) | 91.67% (passes) |
+| **Selected** | **384×384** (4.01M synops, 40%) | **256×512** (3.40M synops, 34%) |
+| Selected, independent val / test | 93.22% / 76.99% | 92.65% / 75.62% |
+| 800×800 independent val / test | 94.20% / 77.30% | 93.96% / 77.21% |
+| 64×800 vs 800×64, independent val | 90.53% vs 88.90% | 90.86% vs 89.39% |
+| Mirrored pairs where narrow layer 2 is worse | 11 of 15 | 14 of 15 |
+| Kendall τ (6 architectures) | 1.0 | 1.0 |
+| Penalty at 64² / 800² (val) | +3.67 / +0.98 | +3.42 / +0.41 |
+
+What this shows:
+
+- **The selected widths are not stable** when candidates sit near the cut-off: a few tenths of a
+  point, within validation noise (one standard error ≈ 0.8 points at 92%), decide between
+  neighbouring subnets. Report the selection together with the feasible set and the Pareto
+  front, and expect the 3 seeds to disagree on the exact widths.
+- **The qualitative findings held on both machines:** a mid-sized subnet with 34–40% of the
+  largest subnet's synaptic operations; narrow layer 2 worse than narrow layer 1 at fewer
+  synaptic operations; perfect inherited-vs-independent ranking.
+- **Timing depends on the hardware.** On the Mac, step time grows with width (64×64: 122 ms,
+  800×800: 601 ms per training step; sandwich step 1.76 s), so smaller subnets are faster there.
+  On the RTX 3090 every width took about 155 ms. The Mac was also busy (CPU load mean 45%).
+
 ## 3. Comparison with Fashion-MNIST (`vision/SUPERNET_REPORT.md`)
 
 | | Fashion-MNIST (3 seeds) | SHD pilot (1 seed) |
 |---|---|---|
 | Spread of 36 subnets on val | within 0.8 pts | 77.9% to 93.6% (15.7 pts) |
-| Selected | 128×128 every seed (grid edge) | 384×384 (mid-grid) |
+| Selected | 128×128 every seed (grid edge) | 384×384 (mid-grid; 256×512 on the Mac) |
 | Independent test, selected vs 800² | 88.24 vs 89.20 | 76.99 vs 77.30 |
 | Kendall τ | 0.00, 0.67, 0.33 (fails) | 1.0 (passes) |
 | Penalty at 800² (val) | +0.45 | +0.98 |
@@ -237,7 +273,8 @@ noise. SHD's subnets differ by up to 15 points, which makes the ranking easy to 
    `audio/supernet_PREREGISTRATION.md`. Test the layer-1 vs layer-2 result on all seeds.
 2. Get Lucas's Part 1 checkpoints, to (a) include the Part 1 primary as the benchmark reference
    and (b) test the explanation in 1.2 with per-neuron, per-timestep and per-speaker firing.
-3. Compare this run with the Mac cross-check of the same seed.
+3. For the 3-seed run, report the feasible set and Pareto front for each seed next to the
+   selected widths (section 2.8).
 
 ## Reproducing
 
