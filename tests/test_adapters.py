@@ -25,7 +25,7 @@ HAS_FMNIST = os.path.isdir(os.path.join(DATA, "FashionMNIST"))
 HAS_AGNEWS = bool(glob.glob(os.path.join(DATA, "ag_news", "emb_*.pt")))
 HAS_SHD = all(os.path.exists(os.path.join(DATA, "shd", f"shd_{s}.h5")) or
               os.path.exists(os.path.join(DATA, "shd", f"shd_{s}.h5.gz")) for s in ("train", "test"))
-DEV = "cuda" if torch.cuda.is_available() else "cpu"
+DEV = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
 
 pytestmark = pytest.mark.data
 

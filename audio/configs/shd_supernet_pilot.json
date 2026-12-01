@@ -1,0 +1,149 @@
+{
+  "experiment_type": "supernet",
+  "experiment": "shd_supernet_pilot",
+  "modality": "audio",
+  "notes": "EXPLORATORY 1-seed pilot of shd_supernet.json on an Apple-silicon Mac (mps). Identical protocol to shd_supernet_v1 except seeds = [0] and data kept on the GPU (storage: device, speed only). Not part of the 3-seed result. Weight-sharing 700-[<=800]-[<=800]-20 LIF supernetwork on Spiking Heidelberg Digits (temporal input), same splits and binning as shd_T100.json. Audio-specific choices: T = 100 frames of 14 ms (t_max 1.4 s), matching Part 1; widths {64, 128, 256, 384, 512, 800} (20 classes with temporal structure: the smallest sandwich subnet is kept at 64 so it does not drag down the largest); tolerance 2.0 points (only about 1,225 validation samples: one standard error is about 1.1 points at 80%, so a 1-point tolerance would be inside the noise); epochs = the Part 1 primary epochs (default 40). Fix these in audio/supernet_PREREGISTRATION.md before training.",
+  "preregistration": "audio/supernet_pilot_PREREGISTRATION.md",
+  "seeds": [
+    0
+  ],
+  "dataset": {
+    "name": "shd",
+    "root": "data",
+    "timesteps": 100,
+    "t_max": 1.4,
+    "binary": true,
+    "val_mode": "random",
+    "val_frac": 0.15,
+    "split_seed": 1234,
+    "storage": "device"
+  },
+  "model": {
+    "max_hidden": [
+      800,
+      800
+    ],
+    "beta": 0.9
+  },
+  "supernet": {
+    "widths1": [
+      64,
+      128,
+      256,
+      384,
+      512,
+      800
+    ],
+    "widths2": [
+      64,
+      128,
+      256,
+      384,
+      512,
+      800
+    ],
+    "n_random": 2,
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 0.001,
+    "lr_schedule": "cosine"
+  },
+  "search": {
+    "split": "val",
+    "cost_metric": "synops_per_sample",
+    "target": {
+      "val_acc": null,
+      "max_drop_pts_from_largest": 2.0
+    },
+    "budget": {
+      "synops_per_sample": null,
+      "active_params": null
+    },
+    "dormant_rate": 0.01,
+    "frontier_to_benchmark": 3
+  },
+  "benchmark": {
+    "inherited": [
+      [
+        64,
+        64
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        800,
+        800
+      ],
+      [
+        64,
+        800
+      ],
+      [
+        800,
+        64
+      ],
+      "selected"
+    ],
+    "independent": [
+      [
+        64,
+        64
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        800,
+        800
+      ],
+      [
+        64,
+        800
+      ],
+      [
+        800,
+        64
+      ],
+      "selected"
+    ],
+    "inference_timing": {
+      "n_single": 200,
+      "batch": 500,
+      "repeats": 5,
+      "cpu": true,
+      "cpu_batch": 128
+    },
+    "reference_checkpoints": {
+      "dormancy_protocol_primary": {
+        "path": "audio/results/shd_T100_v1/checkpoints/primary_seed{seed}.pt",
+        "hidden": [
+          800,
+          800
+        ],
+        "note": "Primary network of the dormancy experiment (shd_T100.json), if it has been run."
+      }
+    }
+  },
+  "warnings": {
+    "max_largest_gap_pts": 2.0,
+    "min_kendall_tau": 0.5
+  },
+  "eval": {
+    "batch_size": 500
+  },
+  "timing": {
+    "train_steps": 20,
+    "repeats": 5,
+    "seed": 0,
+    "inference": {
+      "n_single": 100,
+      "batch": 500,
+      "repeats": 3,
+      "cpu": true,
+      "cpu_batch": 128
+    }
+  }
+}
