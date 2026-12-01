@@ -255,3 +255,11 @@ def test_preregistration_subsets_inference_and_timing(tmp_path):
     assert t["sandwich_step"]["median_s"] > 0 and len(t["standalone_step"]) == 3
     d = t["derived"]
     assert d["independent_full_grid_n"] == 9 and d["supernet_plus_search_seconds_est"] > 0
+
+
+def test_device_sync_covers_cuda_mps_and_cpu():
+    """Timing must wait for GPU work on Apple MPS as well as CUDA (MPS runs asynchronously too)."""
+    from core.training import device_sync
+    assert device_sync("cuda") is torch.cuda.synchronize
+    assert device_sync("mps") is torch.mps.synchronize
+    device_sync("cpu")()  # no-op, must not raise

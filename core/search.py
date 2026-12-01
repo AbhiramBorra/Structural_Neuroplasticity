@@ -73,7 +73,8 @@ def latency_tensor(model, x, widths, n_single=50, bs=1000, repeats=3):
     Also returns the 10th / 90th percentile of the single-sample times."""
     from core.supernet import run
     model.eval()
-    sync = torch.cuda.synchronize if x.is_cuda else (lambda: None)
+    from core.training import device_sync
+    sync = device_sync(x.device)
     x1 = x[:n_single]
     for _ in range(3):
         run(model, x1[:1], widths)

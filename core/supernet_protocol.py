@@ -34,7 +34,7 @@ from core import search as SR
 from core.model import SNN
 from core.supernet import SandwichSampler, SuperSNN, candidate_grid, train_standalone, train_supernet
 from core.sysload import LoadMonitor
-from core.training import get_device
+from core.training import device_sync, get_device
 
 SCHEMA_VERSION = "snn-supernet-results/1.0"
 WIDTHS = [128, 256, 384, 512, 640, 800]
@@ -342,9 +342,9 @@ def _inference_timing(model, split, widths, it):
     return out
 
 
-def _burst_seconds(fn, steps, repeats):
+def _burst_seconds(fn, steps, repeats, device):
     """Median over `repeats` bursts of seconds per call of fn(), after one warm-up call."""
-    sync = torch.cuda.synchronize if torch.cuda.is_available() else (lambda: None)
+    sync = device_sync(device)
     fn(); sync()
     per = []
     for _ in range(repeats):
@@ -383,12 +383,12 @@ def phase_timing(run, seeds):
             def step():
                 loss = F.cross_entropy(m(x), y); opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
             m.train()
-            out["standalone_step"][wkey(w)] = _burst_seconds(step, steps, reps)
+            out["standalone_step"][wkey(w)] = _burst_seconds(step, steps, reps, run.device)
             path = os.path.join(run.ckpt, f"independent_seed{seed}_{wkey(w)}.pt")
             if os.path.exists(path):
                 m.load_state_dict(torch.load(path, map_location=run.device))
             m.eval()
-            out["eval_val_split"][wkey(w)] = _burst_seconds(lambda: sub_eval(m, va, None, cfg["eval"]["batch_size"]), 1, reps)
+            out["eval_val_split"][wkey(w)] = _burst_seconds(lambda: sub_eval(m, va, None, cfg["eval"]["batch_size"]), 1, reps, run.device)
             out["inference"][wkey(w)] = _inference_timing(m, va, w, tc.get("inference", {"n_single": 200, "cpu": True}))
             run.log(f"    {wkey(w)}: standalone step {1000 * out['standalone_step'][wkey(w)]['median_s']:.1f} ms, "
                     f"val eval {out['eval_val_split'][wkey(w)]['median_s']:.2f} s, batch-1 latency "
@@ -403,7 +403,7 @@ def phase_timing(run, seeds):
                 (F.cross_entropy(sup(x, w), y) / len(ws)).backward()
             opt.step()
         sup.train()
-        out["sandwich_step"] = _burst_seconds(sstep, steps, reps)
+        out["sandwich_step"] = _burst_seconds(sstep, steps, reps, run.device)
         run.log(f"    sandwich step {1000 * out['sandwich_step']['median_s']:.1f} ms")
     out["system_load"] = mon.summary()
     # derived costs (estimates from medians; the measured full runs are in per_seed)
