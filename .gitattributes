@@ -1,2 +1,3 @@
 # Preregistration files are hashed (SHA-256 recorded in results.json): keep their bytes identical on every platform
 *PREREGISTRATION.md text eol=lf
+vision/calibration/ANALYSIS_PLAN.md text eol=lf
