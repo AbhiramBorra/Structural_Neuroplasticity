@@ -1,0 +1,207 @@
+[agnews_supernet_v1] supernetwork on ag_news: static input (384,), 4 classes, splits {'train': 110000, 'val': 10000, 'test': 7600}, device mps
+[agnews_supernet_v1] train supernetwork, seed 0
+    epoch  1  loss 0.3302  val 800x800 90.80%  32x32 89.78%  [58s]
+    epoch  2  loss 0.2581  val 800x800 90.68%  32x32 89.95%  [113s]
+    epoch  3  loss 0.2327  val 800x800 90.92%  32x32 89.94%  [167s]
+    epoch  4  loss 0.2085  val 800x800 91.36%  32x32 90.08%  [221s]
+    epoch  5  loss 0.1837  val 800x800 91.58%  32x32 90.12%  [276s]
+    epoch  6  loss 0.1566  val 800x800 91.49%  32x32 90.05%  [331s]
+    epoch  7  loss 0.1332  val 800x800 91.62%  32x32 90.24%  [386s]
+    epoch  8  loss 0.1156  val 800x800 91.46%  32x32 90.41%  [441s]
+    epoch  9  loss 0.1057  val 800x800 91.43%  32x32 90.31%  [496s]
+    epoch 10  loss 0.1008  val 800x800 91.34%  32x32 90.36%  [552s]
+    8600 optimizer steps, 34400 subnet forward and 34400 backward passes, 9.2 min
+[agnews_supernet_v1] train supernetwork, seed 1
+    epoch  1  loss 0.3314  val 800x800 90.85%  32x32 90.11%  [55s]
+    epoch  2  loss 0.2564  val 800x800 91.32%  32x32 90.24%  [111s]
+    epoch  3  loss 0.2327  val 800x800 91.53%  32x32 90.25%  [165s]
+    epoch  4  loss 0.2100  val 800x800 91.52%  32x32 90.31%  [219s]
+    epoch  5  loss 0.1846  val 800x800 91.52%  32x32 90.31%  [273s]
+    epoch  6  loss 0.1580  val 800x800 91.61%  32x32 90.29%  [327s]
+    epoch  7  loss 0.1360  val 800x800 91.47%  32x32 90.19%  [381s]
+    epoch  8  loss 0.1179  val 800x800 91.60%  32x32 90.25%  [435s]
+    epoch  9  loss 0.1079  val 800x800 91.50%  32x32 90.34%  [489s]
+    epoch 10  loss 0.1040  val 800x800 91.52%  32x32 90.39%  [543s]
+    8600 optimizer steps, 34400 subnet forward and 34400 backward passes, 9.1 min
+[agnews_supernet_v1] train supernetwork, seed 2
+    epoch  1  loss 0.3287  val 800x800 90.72%  32x32 89.77%  [54s]
+    epoch  2  loss 0.2572  val 800x800 91.06%  32x32 90.04%  [108s]
+    epoch  3  loss 0.2329  val 800x800 91.44%  32x32 90.14%  [162s]
+    epoch  4  loss 0.2090  val 800x800 91.79%  32x32 90.29%  [216s]
+    epoch  5  loss 0.1831  val 800x800 91.43%  32x32 90.13%  [270s]
+    epoch  6  loss 0.1573  val 800x800 91.68%  32x32 90.28%  [325s]
+    epoch  7  loss 0.1348  val 800x800 91.65%  32x32 90.11%  [378s]
+    epoch  8  loss 0.1191  val 800x800 91.46%  32x32 90.06%  [432s]
+    epoch  9  loss 0.1092  val 800x800 91.52%  32x32 90.08%  [487s]
+    epoch 10  loss 0.1036  val 800x800 91.50%  32x32 90.09%  [541s]
+    8600 optimizer steps, 34400 subnet forward and 34400 backward passes, 9.0 min
+[agnews_supernet_v1] train done in 27.4 min
+[agnews_supernet_v1] search 36 subnets on 'val', seed 0
+      32 x   32  val 90.36%  ce 0.2935  synops 0.32M  params 14k  lat 8.14 ms
+      32 x   64  val 90.43%  ce 0.2957  synops 0.32M  params 15k  lat 8.25 ms
+      32 x  128  val 90.35%  ce 0.2958  synops 0.34M  params 17k  lat 8.35 ms
+      32 x  256  val 90.37%  ce 0.2955  synops 0.38M  params 22k  lat 7.47 ms
+      32 x  512  val 90.40%  ce 0.2957  synops 0.46M  params 31k  lat 8.35 ms
+      32 x  800  val 90.37%  ce 0.2964  synops 0.54M  params 42k  lat 8.27 ms
+      64 x   32  val 90.45%  ce 0.2920  synops 0.63M  params 27k  lat 7.34 ms
+      64 x   64  val 90.33%  ce 0.2984  synops 0.65M  params 29k  lat 8.61 ms
+      64 x  128  val 90.23%  ce 0.2998  synops 0.68M  params 33k  lat 8.34 ms
+      64 x  256  val 90.34%  ce 0.2994  synops 0.75M  params 42k  lat 7.40 ms
+      64 x  512  val 90.35%  ce 0.2995  synops 0.89M  params 60k  lat 8.30 ms
+      64 x  800  val 90.37%  ce 0.3006  synops 1.05M  params 80k  lat 7.96 ms
+     128 x   32  val 90.75%  ce 0.2890  synops 1.25M  params 54k  lat 7.30 ms
+     128 x   64  val 90.55%  ce 0.3085  synops 1.29M  params 58k  lat 7.40 ms
+     128 x  128  val 90.48%  ce 0.3115  synops 1.36M  params 66k  lat 8.37 ms
+     128 x  256  val 90.46%  ce 0.3127  synops 1.49M  params 83k  lat 8.23 ms
+     128 x  512  val 90.48%  ce 0.3134  synops 1.77M  params 117k  lat 7.54 ms
+     128 x  800  val 90.52%  ce 0.3157  synops 2.07M  params 156k  lat 7.77 ms
+     256 x   32  val 91.29%  ce 0.2973  synops 2.51M  params 107k  lat 8.40 ms
+     256 x   64  val 91.03%  ce 0.3262  synops 2.57M  params 115k  lat 7.33 ms
+     256 x  128  val 90.96%  ce 0.3316  synops 2.71M  params 132k  lat 7.65 ms
+     256 x  256  val 90.88%  ce 0.3342  synops 2.97M  params 165k  lat 7.50 ms
+     256 x  512  val 90.85%  ce 0.3355  synops 3.51M  params 232k  lat 7.39 ms
+     256 x  800  val 90.91%  ce 0.3379  synops 4.11M  params 307k  lat 8.04 ms
+     512 x   32  val 91.38%  ce 0.3065  synops 5.01M  params 214k  lat 8.37 ms
+     512 x   64  val 91.16%  ce 0.3432  synops 5.14M  params 230k  lat 7.57 ms
+     512 x  128  val 91.16%  ce 0.3541  synops 5.41M  params 263k  lat 7.88 ms
+     512 x  256  val 91.04%  ce 0.3573  synops 5.94M  params 329k  lat 7.73 ms
+     512 x  512  val 91.06%  ce 0.3592  synops 6.99M  params 462k  lat 8.12 ms
+     512 x  800  val 91.04%  ce 0.3644  synops 8.18M  params 611k  lat 7.33 ms
+     800 x   32  val 91.56%  ce 0.3162  synops 7.83M  params 334k  lat 8.58 ms
+     800 x   64  val 91.53%  ce 0.3481  synops 8.03M  params 360k  lat 7.55 ms
+     800 x  128  val 91.38%  ce 0.3561  synops 8.44M  params 411k  lat 7.64 ms
+     800 x  256  val 91.36%  ce 0.3589  synops 9.26M  params 514k  lat 7.60 ms
+     800 x  512  val 91.37%  ce 0.3599  synops 10.89M  params 720k  lat 8.07 ms
+     800 x  800  val 91.34%  ce 0.3684  synops 12.73M  params 952k  lat 8.33 ms
+    selected 32x32: val 90.36% (threshold 90.34%), 0.32M synops, export verified (logits and spikes identical)
+[agnews_supernet_v1] search 36 subnets on 'val', seed 1
+      32 x   32  val 90.39%  ce 0.2874  synops 0.32M  params 14k  lat 7.32 ms
+      32 x   64  val 90.25%  ce 0.2878  synops 0.32M  params 15k  lat 8.34 ms
+      32 x  128  val 90.26%  ce 0.2878  synops 0.34M  params 17k  lat 8.31 ms
+      32 x  256  val 90.27%  ce 0.2867  synops 0.38M  params 22k  lat 7.52 ms
+      32 x  512  val 90.25%  ce 0.2868  synops 0.45M  params 31k  lat 7.56 ms
+      32 x  800  val 90.26%  ce 0.2872  synops 0.54M  params 42k  lat 7.39 ms
+      64 x   32  val 90.58%  ce 0.2844  synops 0.63M  params 27k  lat 7.51 ms
+      64 x   64  val 90.61%  ce 0.2877  synops 0.65M  params 29k  lat 8.43 ms
+      64 x  128  val 90.60%  ce 0.2883  synops 0.68M  params 33k  lat 7.67 ms
+      64 x  256  val 90.68%  ce 0.2875  synops 0.75M  params 42k  lat 8.28 ms
+      64 x  512  val 90.67%  ce 0.2881  synops 0.89M  params 60k  lat 7.50 ms
+      64 x  800  val 90.68%  ce 0.2887  synops 1.05M  params 80k  lat 8.30 ms
+     128 x   32  val 91.01%  ce 0.2809  synops 1.25M  params 54k  lat 7.55 ms
+     128 x   64  val 90.90%  ce 0.2911  synops 1.29M  params 58k  lat 8.30 ms
+     128 x  128  val 90.87%  ce 0.2946  synops 1.36M  params 66k  lat 8.75 ms
+     128 x  256  val 90.97%  ce 0.2962  synops 1.49M  params 83k  lat 7.46 ms
+     128 x  512  val 90.91%  ce 0.2977  synops 1.76M  params 117k  lat 8.03 ms
+     128 x  800  val 90.88%  ce 0.2984  synops 2.07M  params 156k  lat 7.62 ms
+     256 x   32  val 91.66%  ce 0.2831  synops 2.51M  params 107k  lat 7.49 ms
+     256 x   64  val 91.55%  ce 0.2997  synops 2.57M  params 115k  lat 8.16 ms
+     256 x  128  val 91.52%  ce 0.3061  synops 2.71M  params 132k  lat 7.48 ms
+     256 x  256  val 91.46%  ce 0.3107  synops 2.97M  params 165k  lat 8.56 ms
+     256 x  512  val 91.46%  ce 0.3138  synops 3.51M  params 232k  lat 8.30 ms
+     256 x  800  val 91.44%  ce 0.3147  synops 4.11M  params 307k  lat 7.44 ms
+     512 x   32  val 91.89%  ce 0.2869  synops 5.01M  params 214k  lat 8.34 ms
+     512 x   64  val 91.68%  ce 0.3062  synops 5.14M  params 230k  lat 7.73 ms
+     512 x  128  val 91.64%  ce 0.3193  synops 5.41M  params 263k  lat 7.57 ms
+     512 x  256  val 91.60%  ce 0.3255  synops 5.93M  params 329k  lat 8.55 ms
+     512 x  512  val 91.55%  ce 0.3323  synops 6.99M  params 462k  lat 8.33 ms
+     512 x  800  val 91.51%  ce 0.3336  synops 8.18M  params 611k  lat 7.51 ms
+     800 x   32  val 91.79%  ce 0.2961  synops 7.83M  params 334k  lat 8.51 ms
+     800 x   64  val 91.78%  ce 0.3144  synops 8.03M  params 360k  lat 8.59 ms
+     800 x  128  val 91.75%  ce 0.3289  synops 8.44M  params 411k  lat 7.42 ms
+     800 x  256  val 91.64%  ce 0.3367  synops 9.26M  params 514k  lat 8.27 ms
+     800 x  512  val 91.51%  ce 0.3435  synops 10.89M  params 720k  lat 8.21 ms
+     800 x  800  val 91.52%  ce 0.3444  synops 12.73M  params 952k  lat 7.44 ms
+    selected 64x32: val 90.58% (threshold 90.52%), 0.63M synops, export verified (logits and spikes identical)
+[agnews_supernet_v1] search 36 subnets on 'val', seed 2
+      32 x   32  val 90.09%  ce 0.2926  synops 0.32M  params 14k  lat 7.33 ms
+      32 x   64  val 90.10%  ce 0.2937  synops 0.32M  params 15k  lat 7.63 ms
+      32 x  128  val 90.08%  ce 0.2929  synops 0.34M  params 17k  lat 7.43 ms
+      32 x  256  val 90.10%  ce 0.2928  synops 0.38M  params 22k  lat 7.65 ms
+      32 x  512  val 90.08%  ce 0.2929  synops 0.46M  params 31k  lat 7.70 ms
+      32 x  800  val 90.11%  ce 0.2933  synops 0.54M  params 42k  lat 8.37 ms
+      64 x   32  val 90.53%  ce 0.2905  synops 0.63M  params 27k  lat 7.42 ms
+      64 x   64  val 90.35%  ce 0.2945  synops 0.65M  params 29k  lat 7.33 ms
+      64 x  128  val 90.44%  ce 0.2928  synops 0.68M  params 33k  lat 7.43 ms
+      64 x  256  val 90.43%  ce 0.2938  synops 0.75M  params 42k  lat 7.61 ms
+      64 x  512  val 90.41%  ce 0.2945  synops 0.89M  params 60k  lat 7.90 ms
+      64 x  800  val 90.44%  ce 0.2950  synops 1.05M  params 80k  lat 7.54 ms
+     128 x   32  val 90.65%  ce 0.2910  synops 1.25M  params 54k  lat 8.38 ms
+     128 x   64  val 90.50%  ce 0.3016  synops 1.29M  params 58k  lat 8.21 ms
+     128 x  128  val 90.47%  ce 0.3031  synops 1.36M  params 66k  lat 8.39 ms
+     128 x  256  val 90.56%  ce 0.3056  synops 1.49M  params 83k  lat 8.24 ms
+     128 x  512  val 90.53%  ce 0.3070  synops 1.77M  params 117k  lat 7.44 ms
+     128 x  800  val 90.55%  ce 0.3080  synops 2.08M  params 156k  lat 7.54 ms
+     256 x   32  val 91.06%  ce 0.3001  synops 2.51M  params 107k  lat 7.56 ms
+     256 x   64  val 90.71%  ce 0.3207  synops 2.57M  params 115k  lat 7.54 ms
+     256 x  128  val 90.75%  ce 0.3232  synops 2.71M  params 132k  lat 7.38 ms
+     256 x  256  val 90.65%  ce 0.3275  synops 2.98M  params 165k  lat 8.11 ms
+     256 x  512  val 90.60%  ce 0.3312  synops 3.52M  params 232k  lat 7.48 ms
+     256 x  800  val 90.62%  ce 0.3329  synops 4.12M  params 307k  lat 7.66 ms
+     512 x   32  val 91.31%  ce 0.3053  synops 5.01M  params 214k  lat 7.55 ms
+     512 x   64  val 91.14%  ce 0.3327  synops 5.14M  params 230k  lat 7.65 ms
+     512 x  128  val 91.29%  ce 0.3346  synops 5.41M  params 263k  lat 7.57 ms
+     512 x  256  val 91.23%  ce 0.3405  synops 5.94M  params 329k  lat 7.39 ms
+     512 x  512  val 91.29%  ce 0.3478  synops 7.00M  params 462k  lat 7.60 ms
+     512 x  800  val 91.25%  ce 0.3502  synops 8.20M  params 611k  lat 7.58 ms
+     800 x   32  val 91.38%  ce 0.3142  synops 7.83M  params 334k  lat 7.45 ms
+     800 x   64  val 91.35%  ce 0.3408  synops 8.03M  params 360k  lat 7.84 ms
+     800 x  128  val 91.63%  ce 0.3414  synops 8.45M  params 411k  lat 8.15 ms
+     800 x  256  val 91.60%  ce 0.3481  synops 9.27M  params 514k  lat 7.52 ms
+     800 x  512  val 91.46%  ce 0.3547  synops 10.91M  params 720k  lat 7.40 ms
+     800 x  800  val 91.50%  ce 0.3574  synops 12.77M  params 952k  lat 8.38 ms
+    selected 64x32: val 90.53% (threshold 90.50%), 0.63M synops, export verified (logits and spikes identical)
+[agnews_supernet_v1] search done in 1.1 min
+[agnews_supernet_v1] benchmark, seed 0
+    independent 32x32: val 90.71%  test 90.29%  [1156s]  | inherited val 90.36%
+    independent 128x128: val 90.89%  test 90.66%  [143s]  | inherited val 90.48%
+    independent 512x512: val 91.58%  test 91.43%  [147s]  | inherited val 91.06%
+    independent 800x800: val 91.81%  test 91.45%  [164s]  | inherited val 91.34%
+    independent 32x800: val 90.68%  test 90.58%  [144s]  | inherited val 90.37%
+    independent 800x32: val 91.72%  test 91.13%  [141s]  | inherited val 91.56%
+    inference 32x32: mps batch-1 7.51 ms, cpu batch-1 4.69 ms
+    inference 128x128: mps batch-1 7.55 ms, cpu batch-1 4.85 ms
+    inference 512x512: mps batch-1 7.67 ms, cpu batch-1 4.89 ms
+    inference 800x800: mps batch-1 7.88 ms, cpu batch-1 4.97 ms
+    inference 32x800: mps batch-1 7.64 ms, cpu batch-1 4.94 ms
+    inference 800x32: mps batch-1 7.72 ms, cpu batch-1 4.90 ms
+[agnews_supernet_v1] benchmark, seed 1
+    independent 32x32: val 90.66%  test 90.34%  [131s]  | inherited val 90.39%
+    independent 128x128: val 90.72%  test 90.68%  [134s]  | inherited val 90.87%
+    independent 512x512: val 91.71%  test 91.62%  [151s]  | inherited val 91.55%
+    independent 800x800: val 91.96%  test 91.72%  [164s]  | inherited val 91.52%
+    independent 32x800: val 90.67%  test 90.51%  [142s]  | inherited val 90.26%
+    independent 800x32: val 91.49%  test 91.43%  [145s]  | inherited val 91.79%
+    independent 64x32: val 90.92%  test 90.61%  [133s]  | inherited val 90.58%
+    inference 32x32: mps batch-1 7.38 ms, cpu batch-1 4.68 ms
+    inference 128x128: mps batch-1 7.91 ms, cpu batch-1 4.79 ms
+    inference 512x512: mps batch-1 8.14 ms, cpu batch-1 4.92 ms
+    inference 800x800: mps batch-1 8.35 ms, cpu batch-1 4.96 ms
+    inference 32x800: mps batch-1 7.90 ms, cpu batch-1 4.87 ms
+    inference 800x32: mps batch-1 7.88 ms, cpu batch-1 4.86 ms
+    inference 64x32: mps batch-1 7.91 ms, cpu batch-1 4.72 ms
+[agnews_supernet_v1] benchmark, seed 2
+    independent 32x32: val 90.34%  test 90.00%  [132s]  | inherited val 90.09%
+    independent 128x128: val 91.05%  test 90.75%  [139s]  | inherited val 90.47%
+    independent 512x512: val 91.42%  test 91.32%  [149s]  | inherited val 91.29%
+    independent 800x800: val 91.76%  test 91.49%  [168s]  | inherited val 91.50%
+    independent 32x800: val 90.81%  test 90.49%  [143s]  | inherited val 90.11%
+    independent 800x32: val 91.79%  test 91.25%  [144s]  | inherited val 91.38%
+    independent 64x32: val 90.71%  test 90.67%  [141s]  | inherited val 90.53%
+    inference 32x32: mps batch-1 7.84 ms, cpu batch-1 4.88 ms
+    inference 128x128: mps batch-1 8.16 ms, cpu batch-1 4.91 ms
+    inference 512x512: mps batch-1 8.19 ms, cpu batch-1 4.96 ms
+    inference 800x800: mps batch-1 8.16 ms, cpu batch-1 5.10 ms
+    inference 32x800: mps batch-1 8.12 ms, cpu batch-1 5.05 ms
+    inference 800x32: mps batch-1 8.20 ms, cpu batch-1 4.97 ms
+    inference 64x32: mps batch-1 7.92 ms, cpu batch-1 4.98 ms
+[agnews_supernet_v1] benchmark done in 66.4 min
+[agnews_supernet_v1] timing on mps (6 widths, 7 bursts of 50 steps)
+    32x32: standalone step 14.1 ms, val eval 0.11 s, batch-1 latency 8.00 ms
+    128x128: standalone step 13.6 ms, val eval 0.11 s, batch-1 latency 7.74 ms
+    512x512: standalone step 15.4 ms, val eval 0.19 s, batch-1 latency 7.88 ms
+    800x800: standalone step 18.8 ms, val eval 0.29 s, batch-1 latency 8.15 ms
+    32x800: standalone step 16.1 ms, val eval 0.17 s, batch-1 latency 7.83 ms
+    800x32: standalone step 14.4 ms, val eval 0.16 s, batch-1 latency 7.65 ms
+    sandwich step 60.8 ms
+    estimates: supernet + search 529s, full grid of 36 independent trainings 4626s; CPU load mean 17.139999999999997
+[agnews_supernet_v1] timing done in 1.3 min
