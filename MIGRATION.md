@@ -149,3 +149,36 @@ after the last code change. Test runtimes:
      0.01 cost more than the 0.5-point budget.
    The pilots were 1-seed, short and written to a scratch folder; they are not results.
 10. **Nothing has been committed or pushed.**
+
+## Addition: weight-sharing supernetwork (after the restructure)
+
+| File | Purpose |
+|---|---|
+| `core/supernet.py` | `SuperSNN`: maximum-width network with two hidden LIF layers; subnets are shared weight slices. Sandwich-rule training with exact pass counts, standalone training for controls, and `extract()` to a `core.model.SNN`. |
+| `core/search.py` | Inherited-weight evaluation of every candidate (accuracy, CE, neurons, parameters, synaptic ops, low-rate share, latency, runtime); Pareto front; selection by target and budget; verified export; rank correlations |
+| `core/supernet_protocol.py` | Phases train / search / benchmark, the `snn-supernet-results/1.0` schema and its aggregation |
+| `vision/configs/fmnist_supernet.json`, `text/configs/agnews_supernet.json`, `audio/configs/shd_supernet.json` | Same search space and rules for each modality |
+| `tests/test_supernet.py`, `tests/configs/smoke_supernet.json` | Equivalence, extraction, state isolation, BPTT, sandwich bookkeeping, selection, no test leakage, end-to-end |
+| `vision/SUPERNET_REPORT.md` | Fashion-MNIST validation of the supernetwork |
+
+Existing code changed only at the edges: `run.py` accepts the `train` / `search` / `benchmark`
+phases for supernetwork configs, and `core/reporting.py` gained `plot_supernet`.
+`core/model.py`, `core/masks.py`, the dormancy protocol and the original study are untouched. The supernetwork's largest subnet reproduces the
+original Fashion-MNIST checkpoints' logits and spikes exactly when loaded with their weights
+(`SuperSNN.from_snn`), on CPU and GPU.
+
+## Supernetwork v2 addition (Fashion-MNIST)
+
+All changes are additive; v1 results (`vision/results/fmnist_supernet_v1/`, `vision/SUPERNET_REPORT.md`)
+and the original study are unchanged (the regression tests still pass byte-for-byte).
+
+- `core/sysload.py` (new): CPU / GPU load sampling recorded with every supernetwork phase (`psutil`, optional).
+- `core/search.py`: `latency_tensor` (GPU or CPU, with p10 / p90); `latency` now delegates to it (same fields, plus extras).
+- `core/supernet_protocol.py`: optional `preregistration` hash, `benchmark.ranking_subsets`,
+  `benchmark.inference_timing`, optional `timing` phase, and the benchmark now refuses to run before
+  the search phase is complete. Configs without these keys behave as before.
+- `run.py`: `--phase timing` for supernetwork configs.
+- New: `vision/configs/fmnist_supernet_v2.json`, `vision/supernet_v2/` (preregistration, dormancy revisit,
+  v1-v2 comparison), `vision/SUPERNET_V2_REPORT.md`, results in `vision/results/fmnist_supernet_v2/`.
+- Text and audio supernetwork configs now have modality-specific widths, tolerances and preregistration
+  templates (`text/supernet_PREREGISTRATION.md`, `audio/supernet_PREREGISTRATION.md`); neither has been run.

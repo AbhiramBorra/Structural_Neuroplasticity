@@ -99,7 +99,7 @@ def metrics(ev, routed, alpha, costs, hard):
 def latency_ms(model, X, routed, bs=1000, repeats=3):
     """Wall-clock per sample of this dense simulator (not a neuromorphic-hardware estimate):
     primary pass, specialist-enabled pass, and two-pass routing (primary for all + second pass for routed)."""
-    sync = torch.cuda.synchronize if X.is_cuda else (lambda: None)
+    sync = TR.device_sync(X.device)
 
     def run(Xs, on):
         for i in range(0, len(Xs), bs):

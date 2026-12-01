@@ -1,0 +1,28 @@
+{
+  "experiment_type": "supernet",
+  "experiment": "fmnist_supernet_v2",
+  "modality": "image",
+  "notes": "v2 of the Fashion-MNIST supernetwork: a NEW supernetwork trained on the extended width grid {32, 64, 96, 128, 256, 512, 800} per layer (49 subnets), sandwich rule with 32x32 as the smallest sampled subnet. Training, target and cost rules identical to v1. Fixed in vision/supernet_v2/PREREGISTRATION.md before training.",
+  "preregistration": "vision/supernet_v2/PREREGISTRATION.md",
+  "seeds": [0, 1, 2],
+  "dataset": {"name": "fashion_mnist", "root": "data", "timesteps": 25},
+  "model": {"max_hidden": [800, 800], "beta": 0.9},
+  "supernet": {"widths1": [32, 64, 96, 128, 256, 512, 800], "widths2": [32, 64, 96, 128, 256, 512, 800],
+               "n_random": 2, "epochs": 10, "batch_size": 128, "lr": 0.001, "lr_schedule": "cosine"},
+  "search": {"split": "val", "cost_metric": "synops_per_sample",
+             "target": {"val_acc": null, "max_drop_pts_from_largest": 1.0},
+             "budget": {"synops_per_sample": null, "active_params": null}, "dormant_rate": 0.01,
+             "frontier_to_benchmark": 3},
+  "benchmark": {"inherited": [[32, 32], [64, 64], [128, 128], [256, 256], [512, 512], [800, 800], [32, 800], [800, 32], "selected"],
+                "independent": [[32, 32], [64, 64], [128, 128], [256, 256], [512, 512], [800, 800], [32, 800], [800, 32], "selected"],
+                "ranking_subsets": {"v1_architectures": [[128, 128], [256, 256], [512, 512], [800, 800]],
+                                    "square_only": [[32, 32], [64, 64], [128, 128], [256, 256], [512, 512], [800, 800]]},
+                "inference_timing": {"n_single": 200, "batch": 1000, "repeats": 5, "cpu": true, "cpu_batch": 256},
+                "reference_checkpoints": {
+                  "original_full_width_snn": {"path": "vision/fmnist_original/artifacts/primary_seed{seed}.pt",
+                                              "hidden": [800, 800],
+                                              "note": "Original study's primary network: 10 epochs, Adam 1e-3, no LR decay, batch 128, same split and seed."}}},
+  "warnings": {"max_largest_gap_pts": 1.0, "min_kendall_tau": 0.5},
+  "timing": {"train_steps": 50, "repeats": 7, "seed": 0,
+             "inference": {"n_single": 200, "batch": 1000, "repeats": 5, "cpu": true, "cpu_batch": 256}}
+}

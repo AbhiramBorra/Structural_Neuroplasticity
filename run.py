@@ -5,6 +5,10 @@ Shared multi-modality protocol (core/protocol.py; results in <modality>/results/
     python run.py --config audio/configs/shd_T100.json --phase all
     python run.py --config vision/configs/fmnist_v2.json --phase all
 
+Weight-sharing supernetwork (core/supernet_protocol.py; configs with "experiment_type": "supernet"):
+    python run.py --config vision/configs/fmnist_supernet.json --phase train | search | benchmark | all
+    python run.py --config vision/configs/fmnist_supernet_v2.json --phase timing     (robust step timings)
+
 Cross-modality table from any number of shared-protocol results files:
     python run.py --aggregate vision/results/*/results.json text/results/*/results.json audio/results/*/results.json [--out summary]
 
@@ -19,7 +23,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 def main():
     ap = argparse.ArgumentParser(description="Shared multi-modality protocol (--config), cross-modality table "
                                              "(--aggregate), or the original Fashion-MNIST study (neither).")
-    ap.add_argument("--phase", default="all", choices=["0", "0b", "1", "2", "all"])
+    ap.add_argument("--phase", default="all", choices=["0", "0b", "1", "2", "train", "search", "benchmark", "timing", "all"],
+                    help="dormancy protocol: 0, 0b, 1; supernetwork: train, search, benchmark, timing; original study: 0, 0b, 1, 2")
     ap.add_argument("--seeds", type=int, nargs="+", default=None,
                     help="default: the config's seeds (--config) or 0 1 2 (original study)")
     ap.add_argument("--config", help="experiment config, e.g. text/configs/agnews_minilm.json; phases 0, 0b, 1, all")
@@ -43,7 +48,16 @@ def main():
             open(args.out + ".md", "w", encoding="utf-8").write(table + "\n")
         return
     if args.config:
+        from core import data as D
+        if json.load(open(D.resolve(args.config))).get("experiment_type") == "supernet":
+            from core import supernet_protocol
+            if args.phase not in ("train", "search", "benchmark", "timing", "all"):
+                ap.error("supernetwork configs have phases train, search, benchmark, timing, all")
+            supernet_protocol.main(args.config, args.phase, seeds=args.seeds)
+            return
         from core import protocol
+        if args.phase in ("train", "search", "benchmark", "timing"):
+            ap.error("phases train / search / benchmark / timing belong to supernetwork configs")
         if args.phase == "2":
             ap.error("--phase 2 belongs to the original Fashion-MNIST study; the shared protocol has phases 0, 0b, 1, all")
         protocol.main(args.config, args.phase, seeds=args.seeds, force=args.force)

@@ -1,0 +1,21 @@
+{
+  "experiment_type": "supernet",
+  "experiment": "fmnist_supernet_v1",
+  "modality": "image",
+  "notes": "Weight-sharing 784-[<=800]-[<=800]-10 LIF supernetwork on Fashion-MNIST (same 50k train / 3k val / 10k test split as the original study). Sandwich rule: largest + smallest + 2 random subnets per step. Search on validation; target = within 1 point of the largest subnet's validation accuracy; cost = estimated synaptic operations.",
+  "seeds": [0, 1, 2],
+  "dataset": {"name": "fashion_mnist", "root": "data", "timesteps": 25},
+  "model": {"max_hidden": [800, 800], "beta": 0.9},
+  "supernet": {"widths1": [128, 256, 384, 512, 640, 800], "widths2": [128, 256, 384, 512, 640, 800],
+               "n_random": 2, "epochs": 10, "batch_size": 128, "lr": 0.001, "lr_schedule": "cosine"},
+  "search": {"split": "val", "cost_metric": "synops_per_sample",
+             "target": {"val_acc": null, "max_drop_pts_from_largest": 1.0},
+             "budget": {"synops_per_sample": null, "active_params": null}, "dormant_rate": 0.01,
+             "frontier_to_benchmark": 3},
+  "benchmark": {"inherited": [[128, 128], [256, 256], [512, 512], [800, 800], "selected"],
+                "independent": [[128, 128], [256, 256], [512, 512], [800, 800], "selected"],
+                "reference_checkpoints": {
+                  "original_full_width_snn": {"path": "vision/fmnist_original/artifacts/primary_seed{seed}.pt",
+                                              "hidden": [800, 800],
+                                              "note": "Original study's primary network: 10 epochs, Adam 1e-3, no LR decay, batch 128, same split and seed."}}}
+}

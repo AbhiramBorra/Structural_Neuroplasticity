@@ -1,5 +1,9 @@
 # Audio handoff: Spiking Heidelberg Digits
 
+Two experiments, run in this order. **Part 1** is the dormancy and reallocation study
+(below). **Part 2** is the weight-sharing supernetwork and architecture search (end of
+this file).
+
 You are running the dormant-neuron reallocation study on **audio**, using the shared
 framework and protocol. The text teammate runs the same protocol on AG News
 (`text/TEXT_HANDOFF.md`). Read `PROTOCOL.md` (repository root) first: it fixes the procedure, the decision rules
@@ -194,3 +198,121 @@ Make these before the 5-seed run, in a pilot with a different experiment name (f
 - [ ] Phase 1 for all 5 seeds; `status.phases_completed == ["0","0b","1"]`
 - [ ] `python -c "import json; from core import schema; print(schema.validate(json.load(open('audio/results/shd_T100_v1/results.json'))))"` prints `[]`
 - [ ] Write-up states outcomes for C1–C6 and lists deviations
+
+---
+
+# Part 2: weight-sharing supernetwork and architecture search
+
+This is the second experiment for your modality. It asks how much hidden width the task
+actually needs. The procedure, selection rule and interpretation rules are in the
+"Supernetwork protocol" section of `PROTOCOL.md`; the result fields are in
+`RESULTS_SCHEMA.md`. The Fashion-MNIST run of exactly this protocol, and what it found, is in
+`vision/SUPERNET_REPORT.md`. Read it first: it shows what a finished run looks like.
+
+**What Fashion-MNIST found.**
+
+- All 36 subnets came within 0.8 validation points of each other.
+- Every seed selected the smallest candidate (128×128), at the edge of the grid.
+- Inherited-weight rankings did not meet the pre-registered agreement bar (Kendall τ ≥ 0.5),
+  so no search-efficiency claim was made.
+
+**What changed since then (read before you start).**
+
+- Your config now has **modality-specific** widths, accuracy tolerance and time resolution
+  (table below), chosen so that the grid reaches small widths and the tolerance is larger than
+  the validation noise for your split size.
+- Fill in your preregistration file (`audio/supernet_PREREGISTRATION.md`) **before** `--phase train`. The run records
+  its SHA-256, so the rules are provably fixed before any result is seen.
+- New optional phase `--phase timing` (included in `--phase all`) measures step times as
+  the median of short repeated bursts, with machine load recorded. Close heavy background apps
+  (games, launchers, music streaming) before timing runs.
+- Fashion-MNIST v2 (`vision/SUPERNET_V2_REPORT.md`, a smaller grid down to 32 and a wider
+  ranking audit) is a separate experiment. **You do not need to wait for it.** The pipeline
+  you run is the same one, tested end to end on your data in `tests/test_adapters.py`.
+
+## Your configuration
+
+| | |
+|---|---|
+| Config | `audio/configs/shd_supernet.json` (experiment `shd_supernet_v1`) |
+| Preregistration | `audio/supernet_PREREGISTRATION.md` (fill in before training) |
+| Network | 700-[≤800]-[≤800]-20 LIF supernetwork. Temporal input: **T = 100** binary frames of 14 ms, one per timestep (as in Part 1). Candidate widths **{64, 128, 256, 384, 512, 800}** per layer: 36 subnets. |
+| Training | Sandwich rule (largest + smallest + 2 random subnets per step), Adam 1e-3 with cosine decay, batch 128, 40 epochs (set to your Part 1 primary epochs) |
+| Search | All 36 subnets with inherited weights on **validation** (about 1,225 samples). Selected = the lowest synaptic-op subnet within **2.0 points** of the largest subnet's validation accuracy (one standard error ≈ 1.1 points at 80%, so 1 point would be inside the noise). |
+| Benchmark | Inherited and independently trained 64², 256², 800², 64×800, 800×64 and the selected widths; ranking quality; inference latency (GPU and CPU); compute cost. Test accuracy is reported only here. |
+| Seeds | 0, 1, 2 |
+
+## Running
+
+Run it all at once:
+
+```bash
+.venv/Scripts/python run.py --config audio/configs/shd_supernet.json --phase all
+```
+
+Or step by step:
+
+```bash
+.venv/Scripts/python run.py --config audio/configs/shd_supernet.json --phase train
+```
+
+```bash
+.venv/Scripts/python run.py --config audio/configs/shd_supernet.json --phase search
+```
+
+```bash
+.venv/Scripts/python run.py --config audio/configs/shd_supernet.json --phase benchmark
+```
+
+Results go to `audio/results/shd_supernet_v1/`: `results.json`, `plots/supernet_acc_vs_synops.png`, the selected
+subnet in `exports/`, and checkpoints in `checkpoints/`.
+
+**Expected runtime (RTX 3060).** These are estimates, scaled from the measured
+Fashion-MNIST ratio (a sandwich step costs about 4 standalone steps) and from your
+modality's measured epoch time:
+
+| Step | Per seed | 3 seeds |
+|---|---|---|
+| Supernetwork training | about 37 min (40 epochs × about 55 s) | about 1.9 h |
+| Search (36 candidates on validation) | about 3 min | |
+| Benchmark (5–6 independent trainings) | about 45–55 min (5 × 40 epochs × 13.6 s, + selected) | about 2.5 h |
+
+## Rules specific to this experiment
+
+- **Do not change the target, budget or candidate widths once training has started** (they are fixed in your preregistration file), and never after looking at test numbers.
+  If you want a different target (for example an absolute accuracy, or a synaptic-op
+  budget), set it in the config before the search phase. Everything is recorded in the
+  results file.
+- **Selection uses validation only.** The search code refuses the test split. Test accuracy
+  appears only in the benchmark, for architectures that were already chosen.
+- **Search efficiency claims need both conditions** in `PROTOCOL.md`: lower cost than the
+  independent trainings it replaces, *and* inherited-weight rankings that agree with
+  independent training (Kendall τ ≥ 0.5 on every seed). Report τ per seed; with 5
+  architectures per seed it is a coarse check.
+- **Report the weight-sharing penalty** (independent minus inherited accuracy, same widths,
+  paired by seed), especially for the small subnets.
+- The `dormancy_protocol_primary` reference is evaluated only if Part 1's checkpoints exist
+  at the path in the config. Otherwise it is skipped.
+
+## Modality-specific notes
+
+- **Match the epochs to Part 1.** Set `supernet.epochs` to the number of primary epochs you
+  fixed in the Part 1 pilot (config default 40) *before* training, so the largest subnet
+  and the independent 800×800 get the same number of updates as the Part 1 primary.
+- **Unseen test speakers** (Part 1): validation accuracy will be well above test accuracy for
+  every subnet. Selection is still on validation. Report the gap per architecture: if small
+  subnets lose more on test than large ones, that matters for the "surplus capacity"
+  interpretation.
+- **Synaptic ops** count each input spike once (temporal input). Compare them within audio,
+  not with the other modalities.
+
+## What to send back (Part 2)
+
+1. `audio/results/shd_supernet_v1/`: `results.json`, `plots/`, `exports/`. Checkpoints are optional.
+2. In the write-up:
+   - selected widths per seed, with accuracy and cost relative to the largest subnet;
+   - the weight-sharing penalty;
+   - Kendall τ and Spearman ρ per seed;
+   - supernetwork + search cost against independent training;
+   - any warnings.
+   Compare with `vision/SUPERNET_REPORT.md`.

@@ -1,0 +1,17 @@
+[fmnist_supernet_v1] supernetwork on fashion_mnist: static input (784,), 10 classes, splits {'train': 50000, 'pool': 7000, 'val': 3000, 'test': 10000}, device cuda
+[fmnist_supernet_v1] benchmark, seed 0
+    independent 128x128: val 88.73%  test 88.47%  [159s]  | inherited val 88.63%
+    independent 256x256: val 89.27%  test 88.97%  [163s]  | inherited val 89.27%
+    independent 512x512: val 89.60%  test 89.18%  [166s]  | inherited val 89.23%
+    independent 800x800: val 90.07%  test 89.37%  [483s]  | inherited val 89.07%
+[fmnist_supernet_v1] benchmark, seed 1
+    independent 128x128: val 88.73%  test 88.23%  [777s]  | inherited val 88.60%
+    independent 256x256: val 89.13%  test 88.55%  [552s]  | inherited val 89.10%
+    independent 512x512: val 89.67%  test 88.80%  [182s]  | inherited val 89.23%
+    independent 800x800: val 89.63%  test 89.14%  [195s]  | inherited val 89.50%
+[fmnist_supernet_v1] benchmark, seed 2
+    independent 128x128: val 89.07%  test 88.02%  [178s]  | inherited val 89.20%
+    independent 256x256: val 89.03%  test 88.62%  [175s]  | inherited val 89.23%
+    independent 512x512: val 89.57%  test 89.14%  [182s]  | inherited val 89.53%
+    independent 800x800: val 89.50%  test 89.10%  [204s]  | inherited val 89.73%
+[fmnist_supernet_v1] benchmark done in 57.2 min

@@ -1,0 +1,18 @@
+{
+ "model": "core.model.SNN",
+ "n_in": 784,
+ "n_out": 10,
+ "hidden": [
+  96,
+  32
+ ],
+ "beta": 0.9,
+ "T": 25,
+ "checkpoint": "seed1_96x32.pt",
+ "verification": {
+  "n_samples": 512,
+  "logits_equal": true,
+  "spikes_equal": true,
+  "max_abs_logit_diff": 0.0
+ }
+}

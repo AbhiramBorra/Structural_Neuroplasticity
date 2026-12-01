@@ -15,6 +15,17 @@ def get_device():
     return torch.device("cpu")
 
 
+def device_sync(device):
+    """A function that waits until queued GPU work on `device` has finished (CUDA or Apple MPS);
+    a no-op on CPU. Needed for wall-clock timing, because GPU kernels run asynchronously."""
+    kind = torch.device(device).type
+    if kind == "cuda":
+        return torch.cuda.synchronize
+    if kind == "mps":
+        return torch.mps.synchronize
+    return lambda: None
+
+
 @torch.no_grad()
 def accuracy(model, X, y, dormant_on=True):
     logits, *_ = run_network(model, X, dormant_on=dormant_on)
